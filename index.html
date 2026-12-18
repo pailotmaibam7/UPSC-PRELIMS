@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPSC Prelims PYQ &amp; MCQ Practice Portal — Isolated Subject Rooms</title>
+  <title>Pailot Prelims Tech Portal — Isolated Subject Rooms</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,22 +30,22 @@
   </script>
   <style>
     body {
-      background-color: #F4F7FB;
+      background-color: #EEF4F8;
       background-image:
-        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(129, 140, 248, 0.16) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.14) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, rgba(167, 139, 250, 0.14) 0px, transparent 50%);
+        radial-gradient(at 10% 12%, rgba(56, 189, 248, 0.22) 0px, transparent 48%),
+        radial-gradient(at 88% 18%, rgba(129, 140, 248, 0.20) 0px, transparent 46%),
+        radial-gradient(at 52% 85%, rgba(45, 212, 191, 0.18) 0px, transparent 52%),
+        radial-gradient(at 82% 82%, rgba(192, 132, 252, 0.16) 0px, transparent 44%);
       background-attachment: fixed;
       color: #1E293B;
       font-family: 'Inter', system-ui, sans-serif;
     }
     .editorial-card {
       background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 8px 32px rgba(30, 41, 59, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(30, 41, 59, 0.1);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
     }
     .ambient-photo {
       position: fixed;
@@ -54,25 +54,41 @@
       height: 100%;
       object-fit: cover;
       pointer-events: none;
-      z-index: -1;
+      z-index: -2;
     }
-    .brand-watermark {
+    .portal-watermark {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
+      background-image: repeating-linear-gradient(
+        -28deg,
+        transparent,
+        transparent 140px,
+        rgba(30, 41, 59, 0.018) 140px,
+        rgba(30, 41, 59, 0.018) 141px
+      );
+      overflow: hidden;
+    }
+    .portal-watermark-grid {
+      position: absolute;
+      inset: -20%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6rem;
+      transform: rotate(-24deg);
+      align-content: center;
+      justify-items: center;
       opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='20' y='120' transform='rotate(-24 180 110)' fill='%231E293B' font-family='Georgia, serif' font-size='20' font-weight='700' letter-spacing='2'%3EPailot Prelims Tech Portal%3C/text%3E%3C/svg%3E");
-      background-repeat: repeat;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #0F172A;
+      user-select: none;
     }
-    .subtle-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .subtle-scroll::-webkit-scrollbar-thumb {
-      background: rgba(30, 41, 59, 0.18);
-      border-radius: 9999px;
-    }
+    .subtle-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(30, 41, 59, 0.18); border-radius: 9999px; }
     .upsc-paper-card {
       background-color: #FCFBF7;
       border: 1.5px solid #2C2A29;
@@ -86,31 +102,14 @@
       background-color: #FFFFFF;
       color: #1A1A1A;
     }
-    .upsc-paper-opt:hover {
-      background-color: #F4F1EA;
-      border-color: #1A1A1A;
-    }
+    .upsc-paper-opt:hover { background-color: #F4F1EA; border-color: #1A1A1A; }
     .omr-bubble {
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      border: 1.5px solid #334155;
-      font-size: 10px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 24px; height: 24px; border-radius: 9999px; border: 1.5px solid #334155;
+      font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
       transition: all 0.15s ease;
     }
-    .omr-bubble.filled {
-      background-color: #1E293B;
-      border-color: #1E293B;
-      color: #FFFFFF;
-    }
-    .omr-bubble.locked {
-      cursor: not-allowed;
-      opacity: 0.9;
-    }
+    .omr-bubble.filled { background-color: #1E293B; border-color: #1E293B; color: #FFFFFF; }
+    .omr-bubble.locked { cursor: not-allowed; opacity: 0.9; }
     @media print {
       body > *:not(#omrMockOverlay) { display: none !important; }
       #omrMockOverlay { position: static !important; display: block !important; background: #FFFFFF !important; }
@@ -120,38 +119,42 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-terracotta/20 selection:text-slateInk relative">
-  <!-- Low-Opacity Ambient Background Photo (drop your uploaded photo in ./assets/bg-dashboard.jpg) -->
-  <img id="ambientBgPhoto" src="./assets/bg-dashboard.jpg" alt="" onerror="this.style.display='none'" class="ambient-photo opacity-[0.08]" />
-  <div class="brand-watermark" aria-hidden="true"></div>
+  <!-- Low-Opacity Ambient Background Photo -->
+  <img id="ambientBgPhoto" src="./assets/bg-dashboard.jpg" alt="" onerror="this.style.display='none'" class="ambient-photo opacity-[0.09]" />
+  <div class="portal-watermark" aria-hidden="true">
+    <div class="portal-watermark-grid">
+      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
+      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
+      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
+      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
+    </div>
+  </div>
+
   <!-- Toast Notifications -->
   <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-  <!-- Offline Lock Overlay (portal not accessible when offline) -->
+  <!-- Offline Lock Overlay -->
   <div id="offlineOverlay" class="hidden fixed inset-0 z-[100] bg-slateInk/95 text-ivory flex items-center justify-center p-6 text-center">
     <div class="max-w-md space-y-3">
       <div class="inline-flex px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold uppercase tracking-wide">Offline Mode Disabled</div>
       <h2 class="font-serif text-3xl font-semibold">Internet Connection Required</h2>
       <p class="text-sm text-ivory/80 leading-relaxed">
-        This UPSC Prelims portal requires an active internet connection to sync accounts and prevent stale offline access. Reconnect to continue.
+        Pailot Prelims Tech Portal requires an active internet connection to sync accounts and prevent stale offline access. Reconnect to continue.
       </p>
     </div>
   </div>
 
-  <!-- Top Notice Bar -->
-  <div class="bg-slateInk text-ivory text-xs sm:text-sm px-4 py-2.5 border-b border-white/10">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-      <p class="leading-snug">
-        <span class="inline-block px-1.5 py-0.5 mr-1.5 rounded bg-terracotta text-white font-semibold uppercase tracking-wide text-[10px]">GitHub Pages Sync</span>
-        Admin password changes can be exported as <code class="px-1 py-0.5 rounded bg-white/10">auth.json</code> and committed next to this file so updates apply to everyone on any device.
-      </p>
+  <!-- Clean Top Session Bar -->
+  <div class="bg-slateInk/95 text-ivory text-xs sm:text-sm px-4 py-2 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <span class="font-serif tracking-wide text-ivory/90 font-semibold">Pailot Prelims Tech Portal</span>
       <span id="sessionBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-sage/30 text-ivory font-medium text-xs">Not Signed In</span>
     </div>
   </div>
 
   <!-- LOGIN VIEW -->
-  <section id="loginView" class="min-h-[calc(100vh-48px)] flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+  <section id="loginView" class="min-h-[calc(100vh-44px)] flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
     <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 editorial-card rounded-3xl overflow-hidden">
-      <!-- Left Editorial Panel: Clean UPSC Emblem & Low-Opacity Personal Study Backdrop -->
       <div class="lg:col-span-6 relative bg-slateInk text-ivory p-8 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden">
         <img id="loginBgPhoto" src="./assets/bg-login.png" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity" />
         <div class="absolute inset-0 bg-gradient-to-t from-slateInk via-slateInk/80 to-slateInk/60"></div>
@@ -165,8 +168,8 @@
               </svg>
             </div>
             <div>
-              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">Pailot Prelims Tech Portal</p>
-              <p class="font-serif text-xl font-semibold tracking-tight">UPSC Prelims Portal</p>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">Civil Services Exam</p>
+              <p class="font-serif text-xl font-semibold tracking-tight">Pailot Prelims Tech Portal</p>
             </div>
           </div>
 
@@ -174,32 +177,27 @@
             Discipline today.<br />A stronger tomorrow.
           </h1>
           <p class="text-sm text-ivory/75 max-w-sm leading-relaxed">
-            Isolated subject rooms, timed practice, mistakebook, and revision workspace.
+            Isolated subject rooms, Practice &amp; Exam modes, Mistake Room, and full-screen 100Q OMR Mock Test.
           </p>
         </div>
 
         <div class="relative z-10 mt-10 pt-5 border-t border-white/15 flex items-center justify-between gap-3 text-xs text-ivory/70">
           <div class="flex -space-x-2">
-            <img src="./assets/bg-portrait1.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-slateInk opacity-75" />
-            <img src="./assets/bg-portrait2.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-slateInk opacity-75" />
-            <img src="./assets/bg-portrait3.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-slateInk opacity-75" />
+            <img src="./assets/bg-portrait1.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-slateInk opacity-80" />
+            <img src="./assets/bg-portrait2.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-slateInk opacity-80" />
+            <img src="./assets/bg-portrait3.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-slateInk opacity-80" />
           </div>
           <span class="tracking-wide uppercase text-[10px]">GS I · CSAT</span>
         </div>
       </div>
 
-      <!-- Right Login Form -->
-      <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center bg-white">
+      <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center bg-white/90">
         <div class="flex items-center justify-between mb-6">
           <div>
             <h2 class="font-serif text-2xl font-semibold text-slateInk">Sign In</h2>
             <p class="text-sm text-slateInk/65 mt-0.5">Choose your workspace role to continue.</p>
           </div>
-          <button
-            type="button"
-            id="demoPreviewBtn"
-            class="px-3.5 py-2 rounded-xl border border-sage/40 text-sage hover:bg-sage hover:text-white transition text-xs font-semibold"
-          >
+          <button type="button" id="demoPreviewBtn" class="px-3.5 py-2 rounded-xl border border-sage/40 text-sage hover:bg-sage hover:text-white transition text-xs font-semibold">
             Guest Preview
           </button>
         </div>
@@ -216,49 +214,30 @@
         <form id="loginForm" class="space-y-4">
           <div>
             <label for="loginUsername" class="block text-xs font-semibold uppercase tracking-wider text-slateInk/70 mb-1.5">Username</label>
-            <input
-              id="loginUsername"
-              type="text"
-              required
-              autocomplete="username"
-              class="w-full px-4 py-3 rounded-xl border border-slateInk/15 bg-ivory/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta/40 text-sm"
-            />
+            <input id="loginUsername" type="text" required autocomplete="username" class="w-full px-4 py-3 rounded-xl border border-slateInk/15 bg-ivory/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta/40 text-sm" />
           </div>
           <div>
             <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slateInk/70 mb-1.5">Password</label>
-            <input
-              id="loginPassword"
-              type="password"
-              required
-              autocomplete="current-password"
-              placeholder="Enter password"
-              class="w-full px-4 py-3 rounded-xl border border-slateInk/15 bg-ivory/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta/40 text-sm"
-            />
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-slateInk/15 bg-ivory/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta/40 text-sm" />
           </div>
           <button type="submit" class="w-full py-3 px-4 rounded-xl bg-terracotta hover:bg-terracotta/90 text-white font-semibold text-sm shadow-sm transition">
             Enter Prelims Portal
           </button>
           <button type="button" id="toggleRegisterBtn" class="w-full py-2.5 px-4 rounded-xl border border-sage/40 text-sage hover:bg-sage hover:text-white font-semibold text-xs transition">
-            Create New User Account (Username &amp; Password)
+            Request New User Account
           </button>
         </form>
 
         <form id="registerForm" class="hidden space-y-3 mt-3 pt-4 border-t border-slateInk/10">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slateInk/65">New User Registration</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slateInk/65">New User Registration Request</p>
           <input id="regName" type="text" required placeholder="Display Name" class="w-full px-4 py-2.5 rounded-xl border border-slateInk/15 bg-ivory/60 text-sm" />
           <input id="regUsername" type="text" required minlength="3" placeholder="Choose Username" class="w-full px-4 py-2.5 rounded-xl border border-slateInk/15 bg-ivory/60 text-sm" />
           <input id="regPassword" type="password" required minlength="6" placeholder="Create Password (min 6 chars)" class="w-full px-4 py-2.5 rounded-xl border border-slateInk/15 bg-ivory/60 text-sm" />
           <button type="submit" class="w-full py-2.5 rounded-xl bg-sage text-white font-semibold text-sm hover:bg-sage/90 transition">
-            Register &amp; Sign In
+            Send Request to Admin
           </button>
-          <p class="text-[11px] text-slateInk/55">New users never receive Admin controls. Accounts persist in your auth store.</p>
+          <p class="text-[11px] text-slateInk/55">Admin reviews and approves new requests inside the portal.</p>
         </form>
-
-        <div class="mt-6 p-4 rounded-2xl bg-ivory border border-slateInk/10 text-xs text-slateInk/70 space-y-1">
-          <p class="font-semibold text-slateInk">Starter Credentials (Change after first login):</p>
-          <p>Admin: <code class="font-mono">admin</code> / <code class="font-mono">upsc@admin</code></p>
-          <p>Friend: <code class="font-mono">friend</code> / <code class="font-mono">upsc@friend</code></p>
-        </div>
       </div>
     </div>
   </section>
@@ -277,7 +256,7 @@
             GS Paper I Subject Rooms &amp; CSAT Drills
           </h1>
           <p class="text-sm text-slateInk/70">
-            Enter any isolated Subject Room to practice its sub-subject portals, Mistakebook, Revision queue, and independent marks.
+            Every account gets its own isolated practice history, Mistakebook, Revision queue, and marks.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
@@ -302,9 +281,12 @@
           <button type="button" id="openAuthModalBtn" class="hidden px-4 py-2.5 rounded-xl bg-slateInk hover:bg-slateInk/90 text-white text-xs sm:text-sm font-semibold transition">
             Password &amp; Auth JSON
           </button>
+          <button type="button" id="openRequestsModalBtn" class="hidden px-4 py-2.5 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-600 hover:text-white text-amber-800 text-xs sm:text-sm font-semibold transition">
+            Requests (<span id="pendingReqCountBadge">0</span>)
+          </button>
           <label class="px-4 py-2.5 rounded-xl border border-indigo-300/60 bg-indigo-50/70 hover:bg-indigo-600 hover:text-white text-indigo-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
             Set Photos
-            <input id="photoPickerInput" type="file" accept="image/*" class="hidden" />
+            <input id="localPhotoPicker" type="file" accept="image/*" class="hidden" />
           </label>
           <button type="button" id="logoutBtn" class="px-4 py-2.5 rounded-xl border border-terracotta/30 text-terracotta hover:bg-terracotta hover:text-white text-xs sm:text-sm font-semibold transition">
             Sign Out
@@ -339,7 +321,7 @@
       </div>
     </section>
 
-    <!-- Latest Submitted Test Result Banner (Scoped to current room or mock) -->
+    <!-- Latest Submitted Test Result Banner -->
     <section id="latestResultBanner" class="hidden editorial-card rounded-3xl p-5 sm:p-6 bg-slateInk text-ivory">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -397,7 +379,6 @@
                 </button>
               </div>
             </div>
-            <!-- Subject Room Mode Toggle: Practice Mode vs Exam Mode -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-parchment border border-slateInk/10">
                 <button type="button" data-room-mode="practice" class="room-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slateInk text-white transition">
@@ -419,7 +400,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div id="timerBox" class="px-3.5 py-2 rounded-xl bg-parchment border border-slateInk/10 font-mono text-sm font-semibold text-slateInk">01:12</div>
-              <select id="practiceCountSelect" class="px-2.5 py-2 rounded-xl border border-slateInk/15 bg-ivory text-xs font-semibold text-slateInk" title="Choose how many questions to practice">
+              <select id="practiceCountSelect" class="px-2.5 py-2 rounded-xl border border-slateInk/15 bg-ivory text-xs font-semibold text-slateInk">
                 <option value="all">All Qs</option>
                 <option value="5">5 Qs</option>
                 <option value="10">10 Qs</option>
@@ -431,18 +412,10 @@
                 <option value="q">UPSC Per-Q (72s/90s)</option>
                 <option value="paper">2-Hour Paper</option>
               </select>
-              <button type="button" id="toggleTimerBtn" class="px-3.5 py-2 rounded-xl bg-slateInk text-white text-xs font-semibold hover:bg-slateInk/90 transition">
-                Start Timer
-              </button>
-              <button type="button" id="reshuffleBtn" class="px-3.5 py-2 rounded-xl border border-sage/40 text-sage text-xs font-semibold hover:bg-sage hover:text-white transition">
-                Reshuffle
-              </button>
-              <button type="button" id="reattemptBtn" class="px-3.5 py-2 rounded-xl border border-terracotta/40 text-terracotta text-xs font-semibold hover:bg-terracotta hover:text-white transition">
-                Reattempt
-              </button>
-              <button type="button" id="submitEarlyBtn" class="px-3.5 py-2 rounded-xl bg-ochre text-white text-xs font-semibold hover:bg-ochre/90 transition">
-                Submit Early
-              </button>
+              <button type="button" id="toggleTimerBtn" class="px-3.5 py-2 rounded-xl bg-slateInk text-white text-xs font-semibold hover:bg-slateInk/90 transition">Start Timer</button>
+              <button type="button" id="reshuffleBtn" class="px-3.5 py-2 rounded-xl border border-sage/40 text-sage text-xs font-semibold hover:bg-sage hover:text-white transition">Reshuffle</button>
+              <button type="button" id="reattemptBtn" class="px-3.5 py-2 rounded-xl border border-terracotta/40 text-terracotta text-xs font-semibold hover:bg-terracotta hover:text-white transition">Reattempt</button>
+              <button type="button" id="submitEarlyBtn" class="px-3.5 py-2 rounded-xl bg-ochre text-white text-xs font-semibold hover:bg-ochre/90 transition">Submit Early</button>
             </div>
           </div>
 
@@ -454,48 +427,38 @@
               Sub-subject score: <span id="subScoreReadout" class="font-semibold text-slateInk">0 / 0</span>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" id="prevQBtn" class="px-4 py-2 rounded-xl border border-slateInk/15 bg-white text-slateInk text-xs font-semibold hover:bg-parchment transition">
-                Previous
-              </button>
-              <button type="button" id="nextQBtn" class="px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta/90 transition">
-                Next Question
-              </button>
+              <button type="button" id="prevQBtn" class="px-4 py-2 rounded-xl border border-slateInk/15 bg-white text-slateInk text-xs font-semibold hover:bg-parchment transition">Previous</button>
+              <button type="button" id="nextQBtn" class="px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta/90 transition">Next Question</button>
             </div>
           </div>
         </div>
 
-        <!-- DEDICATED MISTAKE ROOM (Cross-Subject Mistake Practice + Linked Revision) -->
+        <!-- DEDICATED MISTAKE ROOM -->
         <div id="mistakeRoomView" class="hidden editorial-card rounded-3xl p-5 sm:p-7 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slateInk/10 pb-4">
             <div>
               <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[10px] font-semibold uppercase tracking-wide">Dedicated Workspace</span>
               <h3 class="mt-1 font-serif text-2xl font-semibold text-slateInk">Mistake Room &amp; Revision Bridge</h3>
-              <p class="text-xs text-slateInk/65">Repractice wrong questions from any subject. Answering correctly moves the question straight into both this Revision list and its dedicated Subject Room Revision queue.</p>
+              <p class="text-xs text-slateInk/65">Repractice wrong questions from any subject. Getting one right moves it to both this Revision list and its Subject Room Revision queue.</p>
             </div>
             <button type="button" id="closeMistakeRoomBtn" class="px-3.5 py-2 rounded-xl border border-slateInk/15 bg-ivory text-slateInk text-xs font-semibold hover:bg-parchment transition">
               ← Back to Dashboard
             </button>
           </div>
-
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-parchment">
-              <button type="button" data-mr-tab="practice" class="mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slateInk text-white transition">
-                Mistake Practice (<span id="mrMistakeCount">0</span>)
-              </button>
-              <button type="button" data-mr-tab="revision" class="mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slateInk/75 hover:text-slateInk transition">
-                Linked Revision (<span id="mrRevisionCount">0</span>)
-              </button>
+              <button type="button" data-mr-tab="practice" class="mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slateInk text-white transition">Mistake Practice (<span id="mrMistakeCount">0</span>)</button>
+              <button type="button" data-mr-tab="revision" class="mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slateInk/75 hover:text-slateInk transition">Linked Revision (<span id="mrRevisionCount">0</span>)</button>
             </div>
             <select id="mrSubjectFilter" class="px-3 py-1.5 rounded-xl border border-slateInk/15 bg-ivory text-xs font-semibold text-slateInk">
               <option value="all">All Subjects</option>
             </select>
           </div>
-
           <div id="mistakeRoomBody" class="space-y-4"></div>
         </div>
       </section>
 
-      <!-- Right Sidebar: Live In-Practice Progress + Shared Notes -->
+      <!-- Right Sidebar -->
       <aside class="lg:col-span-4 space-y-4">
         <div class="editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between">
@@ -534,7 +497,7 @@
         <div class="editorial-card rounded-3xl p-5 sm:p-6 space-y-4 sticky top-6">
           <div>
             <h2 class="font-serif text-xl font-semibold text-slateInk">Shared Prelims Notes</h2>
-            <p class="text-xs text-slateInk/65 mt-0.5">Post PYQ traps, elimination cues, or revision targets for your partner.</p>
+            <p class="text-xs text-slateInk/65 mt-0.5">Post PYQ traps, elimination cues, or revision targets.</p>
           </div>
           <form id="noteForm" class="space-y-3">
             <select id="noteSubject" class="w-full px-3.5 py-2.5 rounded-xl border border-slateInk/15 bg-ivory text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40"></select>
@@ -571,11 +534,11 @@
         <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta/90 transition">Update SHA-256 Password Hash</button>
       </form>
       <div class="pt-4 border-t border-slateInk/10 space-y-3">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-slateInk/70">How to Update Passwords on Server (GitHub Pages)</h4>
-        <ol class="text-[11px] text-slateInk/70 list-decimal list-inside space-y-1 bg-ivory p-3 rounded-xl border border-slateInk/10">
-          <li>Select <strong>Admin</strong> or any <strong>Friend/User</strong> above, enter a new password, and click <strong>Update SHA-256 Password Hash</strong>.</li>
-          <li>Click <strong>Export auth.json</strong> below to download the updated password file.</li>
-          <li>Upload/commit <code>auth.json</code> into the <strong>same GitHub folder</strong> as <code>index.html</code>. Everyone on every device will automatically use the new passwords when they open the portal.</li>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slateInk/70">GitHub Cloud Sync (All Devices)</h4>
+        <ol class="text-[11px] text-slateInk/75 list-decimal pl-4 space-y-1">
+          <li>Update password(s) above.</li>
+          <li>Click <strong>Export auth.json</strong>.</li>
+          <li>Upload/commit <strong>auth.json</strong> to the same GitHub folder as <code>index.html</code>.</li>
         </ol>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="exportAuthBtn" class="px-4 py-2 rounded-xl bg-slateInk text-white text-xs font-semibold">Export auth.json</button>
@@ -589,13 +552,27 @@
     </div>
   </div>
 
+  <!-- ADMIN REGISTRATION REQUESTS / NOTIFICATIONS MODAL -->
+  <div id="requestsModal" class="hidden fixed inset-0 z-50 bg-slateInk/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slateInk/10 pb-3">
+        <div>
+          <h3 class="font-serif text-2xl font-semibold text-slateInk">User Registration Requests</h3>
+          <p class="text-xs text-slateInk/65">Approve or reject new user sign-up requests. After approving, export <code class="font-mono">auth.json</code> to sync across devices.</p>
+        </div>
+        <button type="button" id="closeRequestsModalBtn" class="px-3 py-1.5 rounded-xl bg-parchment text-slateInk text-xs font-semibold">Close</button>
+      </div>
+      <div id="requestsList" class="space-y-3"></div>
+    </div>
+  </div>
+
   <!-- ADD SINGLE OR BULK QUESTIONS MODAL -->
   <div id="addQuestionModal" class="hidden fixed inset-0 z-50 bg-slateInk/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-2xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slateInk/10 pb-3">
         <div>
           <h3 class="font-serif text-2xl font-semibold text-slateInk">Add Prelims Question(s)</h3>
-          <p class="text-xs text-slateInk/65">Add one question or bulk-import multiple pipe-separated lines at once. Correct answer matches exact text.</p>
+          <p class="text-xs text-slateInk/65">Add one question or bulk-import pipe-separated lines. Comment lines starting with <code class="font-mono">#</code> are ignored automatically.</p>
         </div>
         <button type="button" id="closeAddQuestionBtn" class="px-3 py-1.5 rounded-xl bg-parchment text-slateInk text-xs font-semibold">Close</button>
       </div>
@@ -642,10 +619,25 @@
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-sage text-white font-semibold text-sm hover:bg-sage/90 transition">Save Question(s) to Portal</button>
       </form>
+      <div class="pt-3 border-t border-slateInk/10 space-y-2.5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slateInk/70">GitHub Cloud Sync (All Devices)</h4>
+        <ol class="text-[11px] text-slateInk/75 list-decimal pl-4 space-y-0.5">
+          <li>Add or bulk-import questions above.</li>
+          <li>Click <strong>Export questions.json</strong>.</li>
+          <li>Upload/commit <strong>questions.json</strong> to the same GitHub folder as <code>index.html</code>.</li>
+        </ol>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="exportQuestionsBtn" class="px-4 py-2 rounded-xl bg-slateInk text-white text-xs font-semibold hover:bg-slateInk/90 transition">Export questions.json</button>
+          <label class="px-4 py-2 rounded-xl border border-slateInk/20 bg-ivory text-slateInk text-xs font-semibold cursor-pointer hover:bg-parchment transition">
+            Import JSON
+            <input id="importQuestionsInput" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MISTAKEBOOK MODAL (SCOPED TO ROOM OR GLOBAL) -->
+  <!-- MISTAKEBOOK MODAL -->
   <div id="mistakebookModal" class="hidden fixed inset-0 z-50 bg-slateInk/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-3xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slateInk/10 pb-3">
@@ -666,7 +658,7 @@
     </div>
   </div>
 
-  <!-- REVISION QUEUE MODAL (SCOPED TO ROOM OR GLOBAL) -->
+  <!-- REVISION QUEUE MODAL -->
   <div id="revisionModal" class="hidden fixed inset-0 z-50 bg-slateInk/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-3xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slateInk/10 pb-3">
@@ -696,11 +688,10 @@
 
   <!-- FULL-SCREEN 100Q BOOKLET + OMR EXAM OVERLAY -->
   <div id="omrMockOverlay" class="hidden fixed inset-0 z-[90] bg-[#EEF2F6] flex flex-col">
-    <!-- Top Dark Exam Header -->
     <div id="omrHeaderBar" class="bg-slateInk text-ivory px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
         <span class="px-2 py-0.5 rounded bg-terracotta text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">Series A</span>
-        <h2 class="font-serif text-base sm:text-lg font-semibold truncate">UPSC CSE Prelims — Full Mock Test Booklet &amp; OMR</h2>
+        <h2 class="font-serif text-base sm:text-lg font-semibold truncate">Pailot Prelims Tech Portal — Full Mock Test Booklet &amp; OMR</h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <div id="omrTimerBox" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 font-mono text-sm font-semibold text-amber-300">2:00:00</div>
@@ -710,12 +701,8 @@
         <button type="button" id="omrSubmitTopBtn" class="px-3.5 py-1.5 rounded-xl bg-terracotta hover:bg-terracotta/90 text-white text-xs font-semibold transition">Submit</button>
       </div>
     </div>
-
-    <!-- Split Screen Body -->
     <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
-      <!-- Left Pane: Physical Question Booklet -->
       <div id="omrLeftPane" class="flex-1 flex flex-col min-w-0 min-h-0 bg-[#F4F6F9]">
-        <!-- Booklet Toolbar -->
         <div class="px-4 sm:px-6 py-2.5 bg-white border-b border-slateInk/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 text-xs font-semibold text-slateInk/75">
             <span>Booklet View:</span>
@@ -728,11 +715,8 @@
             <button type="button" data-qpp="8" class="omr-qpp-btn px-2.5 py-1 rounded-lg border bg-slateInk text-white font-semibold">8</button>
           </div>
         </div>
-
-        <!-- Scrollable Paper Pages -->
         <div class="flex-1 overflow-y-auto subtle-scroll p-4 sm:p-6">
           <div class="max-w-4xl mx-auto bg-white border-2 border-[#2C2A29] shadow-sm p-5 sm:p-7 space-y-5">
-            <!-- Exam Booklet Header -->
             <div class="border-b-2 border-[#2C2A29] pb-4 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-600">Union Public Service Commission (Practice)</p>
@@ -754,21 +738,15 @@
                 </div>
               </div>
             </div>
-
-            <!-- Booklet Questions Grid -->
             <div id="omrBookletQuestions" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6"></div>
           </div>
         </div>
-
-        <!-- Pagination Footer -->
         <div id="omrFooterBar" class="px-4 sm:px-6 py-2.5 bg-white border-t border-slateInk/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <button type="button" id="omrPrevPageBtn" class="px-3.5 py-1.5 rounded-xl border border-slateInk/20 text-xs font-semibold text-slateInk hover:bg-parchment transition">← Prev Page</button>
           <div id="omrPageButtons" class="flex flex-wrap items-center justify-center gap-1"></div>
           <button type="button" id="omrNextPageBtn" class="px-3.5 py-1.5 rounded-xl bg-slateInk text-white text-xs font-semibold hover:bg-slateInk/90 transition">Next Page →</button>
         </div>
       </div>
-
-      <!-- Right Pane: Interactive OMR Answer Sheet -->
       <aside id="omrRightPane" class="w-full lg:w-[370px] xl:w-[400px] bg-white border-t lg:border-t-0 lg:border-l border-slateInk/15 flex flex-col shrink-0 max-h-[42vh] lg:max-h-none">
         <div class="p-4 border-b border-slateInk/10 space-y-2.5 shrink-0">
           <div class="flex items-start justify-between gap-2">
@@ -788,20 +766,13 @@
           <div class="h-1.5 rounded-full bg-parchment overflow-hidden">
             <div id="omrProgressBar" class="h-full bg-slateInk rounded-full transition-all duration-200" style="width:0%"></div>
           </div>
-          <p class="text-[10px] text-slateInk/55 leading-snug">
-            Click a bubble or booklet option to sync both sides. Enable <strong>Confirm lock</strong> for pen-style permanent bubbles.
-          </p>
+          <p class="text-[10px] text-slateInk/55 leading-snug">Click a bubble or booklet option to sync both sides. Enable <strong>Confirm lock</strong> for permanent bubbles.</p>
         </div>
-
-        <!-- Two-Column Bubble Grid -->
         <div class="flex-1 overflow-y-auto subtle-scroll p-3">
           <div id="omrBubbleGrid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
-
         <div class="p-3.5 border-t border-slateInk/10 bg-ivory/70 shrink-0">
-          <button type="button" id="omrEvaluateBtn" class="w-full py-2.5 px-4 rounded-xl bg-slateInk hover:bg-slateInk/90 text-white text-xs sm:text-sm font-semibold transition">
-            Finish &amp; Evaluate OMR
-          </button>
+          <button type="button" id="omrEvaluateBtn" class="w-full py-2.5 px-4 rounded-xl bg-slateInk hover:bg-slateInk/90 text-white text-xs sm:text-sm font-semibold transition">Finish &amp; Evaluate OMR</button>
         </div>
       </aside>
     </div>
@@ -810,11 +781,13 @@
   <script>
     const STORAGE_KEYS = {
       AUTH: 'upsc_portal_auth_v1',
+      PENDING_USERS: 'upsc_portal_pending_users_v1',
       ATTEMPTS: 'upsc_prelims_attempts_v1',
       CUSTOM_QS: 'upsc_prelims_custom_qs_v1',
       NOTES: 'upsc_portal_notes_v1',
       RESULTS: 'upsc_prelims_results_v1',
-      SESSION: 'upsc_portal_session_v1'
+      SESSION: 'upsc_portal_session_v1',
+      LOCAL_BG: 'upsc_portal_local_bg_v1'
     };
 
     const SUBJECT_PORTALS = [
@@ -936,6 +909,15 @@
       document.getElementById('offlineOverlay').classList.toggle('hidden', navigator.onLine);
     }
 
+    function applyLocalBgPhoto() {
+      const dataUrl = localStorage.getItem(STORAGE_KEYS.LOCAL_BG);
+      if (!dataUrl) return;
+      ['ambientBgPhoto', 'loginBgPhoto'].forEach((id) => {
+        const img = document.getElementById(id);
+        if (img) { img.src = dataUrl; img.style.display = 'block'; }
+      });
+    }
+
     async function ensureDefaultAuth() {
       try {
         const res = await fetch('./auth.json', { cache: 'no-store' });
@@ -960,35 +942,54 @@
       return seeded;
     }
 
-    function getCustomQuestions() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_QS)) || {}; } catch { return {}; } }
-    function getQuestionsForSub(sub) { return [...sub.questions, ...(getCustomQuestions()[sub.id] || [])]; }
-    function getAttempts() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.ATTEMPTS)) || {}; } catch { return {}; } }
-    function saveAttempts(a) { localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(a)); }
-    function getResults() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.RESULTS)) || []; } catch { return []; } }
-    function saveResults(r) { localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(r)); }
-    function getNotes() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES)) || []; } catch { return []; } }
-    function saveNotes(n) { localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(n)); }
+    async function loadRemoteQuestions() {
+      try {
+        const res = await fetch('./questions.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || typeof remote !== 'object') return;
+        const local = getCustomQuestions();
+        const merged = { ...local };
+        Object.keys(remote).forEach((subId) => {
+          const remoteList = Array.isArray(remote[subId]) ? remote[subId] : [];
+          const localList = Array.isArray(local[subId]) ? local[subId] : [];
+          const seen = new Set(remoteList.map((q) => q.id));
+          merged[subId] = [...remoteList, ...localList.filter((q) => !seen.has(q.id))];
+        });
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(merged));
+      } catch {}
+    }
 
     let currentSession = null, activeFilter = 'all', activeSubjectId = SUBJECT_PORTALS[2].id, activeSubId = SUBJECT_PORTALS[2].subPortals[0].id;
     let activeQuestionIndex = 0, optionOrderMap = {}, timerSeconds = 72, timerInterval = null, activeReasonFilter = 'all';
     let randomMockPool = null, practiceLimit = 'all';
     let inSubjectRoom = false;
-    let mistakeScopeSubjectId = null;
-    let revisionScopeSubjectId = null;
-    let roomTestMode = 'practice'; // 'practice' | 'exam'
-    let examSubmitted = false;
-    let examResponses = {};
-    let inMistakeRoom = false;
-    let mrActiveTab = 'practice';
-    let mrSubjectFilter = 'all';
+    let mistakeScopeSubjectId = null, revisionScopeSubjectId = null;
+    let roomTestMode = 'practice', examSubmitted = false, examResponses = {};
+    let inMistakeRoom = false, mrActiveTab = 'practice', mrSubjectFilter = 'all';
 
-    function getActiveSubject() {
-      return SUBJECT_PORTALS.find((s) => s.id === activeSubjectId) || SUBJECT_PORTALS[0];
+    // Per-account isolated storage keys (admin, guest, friend never mix even on same device)
+    function getScopedKey(base) {
+      const uname = currentSession?.username || 'anonymous';
+      return `${base}_${uname}`;
+    }
+    function getCustomQuestions() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_QS)) || {}; } catch { return {}; } }
+    function getQuestionsForSub(sub) { return [...sub.questions, ...(getCustomQuestions()[sub.id] || [])]; }
+    function getAttempts() { try { return JSON.parse(localStorage.getItem(getScopedKey(STORAGE_KEYS.ATTEMPTS))) || {}; } catch { return {}; } }
+    function saveAttempts(a) { localStorage.setItem(getScopedKey(STORAGE_KEYS.ATTEMPTS), JSON.stringify(a)); }
+    function getResults() { try { return JSON.parse(localStorage.getItem(getScopedKey(STORAGE_KEYS.RESULTS))) || []; } catch { return []; } }
+    function saveResults(r) { localStorage.setItem(getScopedKey(STORAGE_KEYS.RESULTS), JSON.stringify(r)); }
+    function getNotes() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES)) || []; } catch { return []; } }
+    function saveNotes(n) { localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(n)); }
+    function getPendingUsers() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING_USERS)) || []; } catch { return []; } }
+    function savePendingUsers(list) { localStorage.setItem(STORAGE_KEYS.PENDING_USERS, JSON.stringify(list)); updatePendingReqBadge(); }
+    function updatePendingReqBadge() {
+      const el = document.getElementById('pendingReqCountBadge');
+      if (el) el.textContent = getPendingUsers().length;
     }
 
-    function getActiveSubPortal(subject) {
-      return subject.subPortals.find((sp) => sp.id === activeSubId) || subject.subPortals[0];
-    }
+    function getActiveSubject() { return SUBJECT_PORTALS.find((s) => s.id === activeSubjectId) || SUBJECT_PORTALS[0]; }
+    function getActiveSubPortal(subject) { return subject.subPortals.find((sp) => sp.id === activeSubId) || subject.subPortals[0]; }
 
     function formatTime(totalSecs) {
       const hrs = Math.floor(totalSecs / 3600);
@@ -1011,8 +1012,7 @@
         const r = attempts[q.id];
         if (!r) return;
         done += 1;
-        if (r.correct) right += 1;
-        else wrong += 1;
+        if (r.correct) right += 1; else wrong += 1;
       });
       const acc = done ? Math.round((right / done) * 100) : 0;
       document.getElementById('liveScopeLabel').textContent = randomMockPool ? '100Q Mixed Random Mock' : `${subj.title} (isolated)`;
@@ -1028,8 +1028,7 @@
         s.subPortals.forEach((sp) => getQuestionsForSub(sp).forEach((q) => {
           const r = attempts[q.id];
           if (!r) return;
-          if (r.correct) sc += 1;
-          else sw += 1;
+          if (r.correct) sc += 1; else sw += 1;
         }));
         const sMarks = calcMarks(sc, sw).toFixed(2);
         return `<div class="flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-lg bg-ivory/80 border border-slateInk/5">
@@ -1070,12 +1069,7 @@
       const entry = {
         id: String(Date.now()),
         subjectId: randomMockPool ? 'mixed-100q' : subj.id,
-        label,
-        marks,
-        correct,
-        wrong,
-        attempted,
-        acc,
+        label, marks, correct, wrong, attempted, acc,
         time: new Date().toLocaleString()
       };
       const history = getResults();
@@ -1152,6 +1146,7 @@
     function jumpToQuestion(subjId, subId, qId) {
       randomMockPool = null;
       inSubjectRoom = true;
+      inMistakeRoom = false;
       activeSubjectId = subjId; activeSubId = subId;
       const sub = getActiveSubPortal(getActiveSubject());
       const idx = getQuestionsForSub(sub).findIndex((q) => q.id === qId);
@@ -1176,7 +1171,7 @@
         const wrg = qs.filter((q) => attempts[q.id] && !attempts[q.id].correct).length;
         const mis = qs.filter((q) => attempts[q.id]?.status === 'mistake').length;
         const sMarks = calcMarks(cor, wrg).toFixed(2);
-        return `<button type="button" data-subject-id="${subj.id}" class="text-left rounded-2xl p-5 border transition bg-white text-slateInk border-slateInk/10 hover:border-terracotta/50 hover:shadow-md">
+        return `<button type="button" data-subject-id="${subj.id}" class="text-left rounded-2xl p-5 border transition bg-white/85 text-slateInk border-slateInk/10 hover:border-terracotta/50 hover:shadow-md">
           <div class="flex items-center justify-between text-[11px]">
             <span class="font-semibold uppercase text-terracotta">${subj.paperLabel} · ${subj.weightage}</span>
             <span class="font-mono font-semibold text-sage">${sMarks} marks</span>
@@ -1231,6 +1226,11 @@
       document.getElementById('subScoreReadout').textContent = isExam && !examSubmitted
         ? `${Object.keys(examResponses).length} / ${qs.length} marked · Q${activeQuestionIndex + 1} of ${qs.length}`
         : `${qs.filter((i) => attempts[i.id]?.correct).length} / ${qs.length} correct · Q${activeQuestionIndex + 1} of ${qs.length}`;
+
+      const moveOptionsHtml = SUBJECT_PORTALS.flatMap((s) =>
+        s.subPortals.map((sp) => `<option value="${sp.id}" ${sp.id === sub.id ? 'selected' : ''}>${s.title} · ${sp.name}</option>`)
+      ).join('');
+
       const cardEl = document.getElementById('mcqCard');
       cardEl.innerHTML = `
         <div class="flex items-center justify-between border-b border-black/25 pb-2 text-[11px] font-sans uppercase tracking-wider text-neutral-700">
@@ -1249,9 +1249,8 @@
           ${ordered.map((opt, i) => {
             const isChosen = prior?.selected === opt, isRight = showFeedback && prior && opt === q.answer;
             let cls = 'upsc-paper-opt';
-            if (isExam && !examSubmitted && isChosen) {
-              cls = 'border-2 border-slateInk bg-slateInk text-white font-semibold';
-            } else if (showFeedback && prior) {
+            if (isExam && !examSubmitted && isChosen) cls = 'border-2 border-slateInk bg-slateInk text-white font-semibold';
+            else if (showFeedback && prior) {
               if (isRight) cls = 'border border-sage bg-sage/15 text-black font-semibold';
               else if (isChosen) cls = 'border border-terracotta bg-terracotta/15 text-black';
             }
@@ -1262,35 +1261,19 @@
           }).join('')}
         </div>
         ${showFeedback && prior ? `<div class="mt-3 p-3.5 border-l-2 border-black bg-[#F4F1EA] font-sans text-xs sm:text-sm text-neutral-800"><strong>Explanation:</strong> ${q.explanation}</div>` : ''}
-        ${!randomMockPool ? `
-        <div class="mt-4 pt-3 border-t border-black/15 flex flex-wrap items-center gap-2 font-sans text-xs">
+        <div class="pt-3 border-t border-dashed border-neutral-300 flex flex-wrap items-center justify-between gap-2 font-sans text-xs">
           <span class="font-semibold text-neutral-700">Move question to:</span>
-          <select id="moveQTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-black/20 bg-white text-xs font-medium">
-            ${SUBJECT_PORTALS.flatMap((s) => s.subPortals.map((sp) => `<option value="${sp.id}" ${sp.id === sub.id ? 'selected' : ''}>${s.title} · ${sp.name}</option>`)).join('')}
-          </select>
-          <button type="button" id="moveQBtn" class="px-3.5 py-1.5 rounded-lg bg-slateInk text-white font-semibold hover:bg-slateInk/90 transition">Move</button>
-        </div>` : ''}
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="moveQTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs text-slateInk">
+              ${moveOptionsHtml}
+            </select>
+            <button type="button" id="moveQConfirmBtn" class="px-3 py-1.5 rounded-lg bg-slateInk text-white font-semibold hover:bg-slateInk/90 transition">
+              Move
+            </button>
+          </div>
+        </div>
       `;
-      const moveBtn = document.getElementById('moveQBtn');
-      if (moveBtn) {
-        moveBtn.addEventListener('click', () => {
-          const destSubId = document.getElementById('moveQTargetSelect').value;
-          if (destSubId === sub.id) return showToast('Question is already in this sub-subject.', 'info');
-          if (!q.id.startsWith('custom_')) return showToast('Built-in starter questions cannot be moved; only your uploaded/custom questions can.', 'info');
-          const allCustom = getCustomQuestions();
-          const fromList = allCustom[sub.id] || [];
-          const qIdx = fromList.findIndex((item) => item.id === q.id);
-          if (qIdx === -1) return showToast('Could not locate custom question.', 'error');
-          const [moved] = fromList.splice(qIdx, 1);
-          allCustom[sub.id] = fromList;
-          allCustom[destSubId] = [...(allCustom[destSubId] || []), moved];
-          localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(allCustom));
-          activeQuestionIndex = 0;
-          renderSubjects();
-          renderPracticeWorkspace();
-          showToast('Moved question to the selected Subject / Sub-Subject!', 'success');
-        });
-      }
+
       cardEl.querySelectorAll('[data-opt]').forEach((btn) => btn.addEventListener('click', () => {
         const chosen = btn.dataset.opt;
         if (isExam && !examSubmitted) {
@@ -1307,9 +1290,30 @@
         showToast(status === 'revision' ? 'Correct on repractice! Moved to Revision queue.' : isCorrect ? 'Correct answer.' : 'Added to subject Mistakebook.', isCorrect ? 'success' : 'error');
         renderSubjects(); renderPracticeWorkspace();
       }));
+
+      const moveBtn = document.getElementById('moveQConfirmBtn');
+      if (moveBtn) {
+        moveBtn.addEventListener('click', () => {
+          const targetSubId = document.getElementById('moveQTargetSelect').value;
+          if (targetSubId === sub.id) return showToast('Question is already in this sub-subject.', 'info');
+          if (!String(q.id).startsWith('custom_')) {
+            return showToast('Built-in starter questions are locked. Custom/bulk uploaded questions can be moved freely.', 'info');
+          }
+          const allCustom = getCustomQuestions();
+          const sourceArr = allCustom[sub.id] || [];
+          const idx = sourceArr.findIndex((item) => item.id === q.id);
+          if (idx === -1) return showToast('Could not locate custom question.', 'error');
+          const [moved] = sourceArr.splice(idx, 1);
+          allCustom[sub.id] = sourceArr;
+          allCustom[targetSubId] = [...(allCustom[targetSubId] || []), moved];
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(allCustom));
+          showToast('Question moved to the selected Subject / Sub-Subject.', 'success');
+          renderSubjects(); renderPracticeWorkspace();
+        });
+      }
     }
 
-    // Dedicated Mistake Room Logic
+    // Dedicated Mistake Room
     function renderMistakeRoom() {
       const attempts = getAttempts();
       const sel = document.getElementById('mrSubjectFilter');
@@ -1317,23 +1321,10 @@
         sel.innerHTML = `<option value="all">All Subjects</option>` + SUBJECT_PORTALS.map((s) => `<option value="${s.id}">${s.title}</option>`).join('');
       }
       const targetSubjects = mrSubjectFilter === 'all' ? SUBJECT_PORTALS : SUBJECT_PORTALS.filter((s) => s.id === mrSubjectFilter);
-      const mistakes = targetSubjects.flatMap((subj) =>
-        subj.subPortals.flatMap((sp) =>
-          getQuestionsForSub(sp)
-            .filter((q) => attempts[q.id]?.status === 'mistake')
-            .map((q) => ({ subj, sp, q, rec: attempts[q.id] }))
-        )
-      );
-      const revisions = targetSubjects.flatMap((subj) =>
-        subj.subPortals.flatMap((sp) =>
-          getQuestionsForSub(sp)
-            .filter((q) => attempts[q.id]?.status === 'revision')
-            .map((q) => ({ subj, sp, q, rec: attempts[q.id] }))
-        )
-      );
+      const mistakes = targetSubjects.flatMap((subj) => subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => attempts[q.id]?.status === 'mistake').map((q) => ({ subj, sp, q, rec: attempts[q.id] }))));
+      const revisions = targetSubjects.flatMap((subj) => subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => attempts[q.id]?.status === 'revision').map((q) => ({ subj, sp, q, rec: attempts[q.id] }))));
       document.getElementById('mrMistakeCount').textContent = mistakes.length;
       document.getElementById('mrRevisionCount').textContent = revisions.length;
-
       const body = document.getElementById('mistakeRoomBody');
       if (mrActiveTab === 'practice') {
         body.innerHTML = mistakes.length
@@ -1348,31 +1339,23 @@
                 ${q.options.map((opt, oi) => `
                   <button type="button" data-mr-q="${q.id}" data-mr-ans="${q.answer.replace(/"/g, '&quot;')}" data-mr-opt="${opt.replace(/"/g, '&quot;')}"
                     class="upsc-paper-opt text-left px-3 py-2 text-sm flex items-baseline gap-2">
-                    <span class="font-semibold">(${String.fromCharCode(97 + oi)})</span>
-                    <span>${opt}</span>
+                    <span class="font-semibold">(${String.fromCharCode(97 + oi)})</span><span>${opt}</span>
                   </button>`).join('')}
               </div>
             </div>`).join('')
           : `<p class="text-sm text-slateInk/60 text-center py-8">No active mistakes in this filter. Great job!</p>`;
-
-        body.querySelectorAll('[data-mr-q]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const qId = btn.dataset.mrQ;
-            const chosen = btn.dataset.mrOpt;
-            const isCorrect = chosen === btn.dataset.mrAns;
-            const next = getAttempts();
-            if (isCorrect) {
-              next[qId] = { ...next[qId], selected: chosen, correct: true, status: 'revision', updatedAt: Date.now() };
-              showToast('Correct! Moved to Revision list (linked with its Subject Room).', 'success');
-            } else {
-              next[qId] = { ...next[qId], selected: chosen, correct: false, status: 'mistake', updatedAt: Date.now() };
-              showToast('Still incorrect — kept in Mistake Room for another retry.', 'error');
-            }
-            saveAttempts(next);
-            updateKPIs();
-            renderMistakeRoom();
-          });
-        });
+        body.querySelectorAll('[data-mr-q]').forEach((btn) => btn.addEventListener('click', () => {
+          const qId = btn.dataset.mrQ, chosen = btn.dataset.mrOpt, isCorrect = chosen === btn.dataset.mrAns;
+          const next = getAttempts();
+          if (isCorrect) {
+            next[qId] = { ...next[qId], selected: chosen, correct: true, status: 'revision', updatedAt: Date.now() };
+            showToast('Correct! Moved to Revision list (linked with its Subject Room).', 'success');
+          } else {
+            next[qId] = { ...next[qId], selected: chosen, correct: false, status: 'mistake', updatedAt: Date.now() };
+            showToast('Still incorrect — kept in Mistake Room.', 'error');
+          }
+          saveAttempts(next); updateKPIs(); renderMistakeRoom();
+        }));
       } else {
         body.innerHTML = revisions.length
           ? revisions.map(({ subj, sp, q }) => `
@@ -1385,14 +1368,9 @@
               <button type="button" data-mr-jump="${subj.id}|${sp.id}|${q.id}" class="px-3.5 py-2 rounded-xl bg-sage text-white font-semibold shrink-0">Open in Subject Room</button>
             </div>`).join('')
           : `<p class="text-sm text-slateInk/60 text-center py-8">No questions moved to Revision yet.</p>`;
-
-        body.querySelectorAll('[data-mr-jump]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const [s, sp, q] = btn.dataset.mrJump.split('|');
-            inMistakeRoom = false;
-            jumpToQuestion(s, sp, q);
-          });
-        });
+        body.querySelectorAll('[data-mr-jump]').forEach((btn) => btn.addEventListener('click', () => {
+          const [s, sp, q] = btn.dataset.mrJump.split('|'); jumpToQuestion(s, sp, q);
+        }));
       }
     }
 
@@ -1416,6 +1394,8 @@
       if (!session) return;
       document.getElementById('rolePill').textContent = session.label;
       document.getElementById('openAuthModalBtn').classList.toggle('hidden', session.role !== 'admin');
+      document.getElementById('openRequestsModalBtn').classList.toggle('hidden', session.role !== 'admin');
+      updatePendingReqBadge();
       populateNoteSubjects(); renderSubjects(); renderNotes();
     }
 
@@ -1430,20 +1410,20 @@
       e.preventDefault();
       if (!navigator.onLine) return showToast('Online connection required.', 'error');
       const auth = await ensureDefaultAuth();
+      const pending = getPendingUsers();
       const uname = document.getElementById('regUsername').value.trim().toLowerCase();
       if (auth.users[uname]) return showToast('Username already exists.', 'error');
-      auth.users[uname] = {
-        username: uname,
-        role: 'user',
+      if (pending.some((p) => p.username === uname)) return showToast('Request already pending Admin approval.', 'info');
+      pending.unshift({
+        username: uname, role: 'user',
         label: document.getElementById('regName').value.trim(),
-        hash: await sha256(document.getElementById('regPassword').value)
-      };
-      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(auth));
-      const session = { username: uname, role: 'user', label: auth.users[uname].label };
-      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
+        hash: await sha256(document.getElementById('regPassword').value),
+        requestedAt: new Date().toLocaleString()
+      });
+      savePendingUsers(pending);
       document.getElementById('registerForm').reset();
-      applySessionUI(session);
-      showToast('Account registered & signed in.', 'success');
+      document.getElementById('registerForm').classList.add('hidden');
+      showToast('Registration request sent! Waiting for Admin approval.', 'success');
     });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -1451,6 +1431,9 @@
       if (!navigator.onLine) return showToast('Online connection required.', 'error');
       const auth = await ensureDefaultAuth();
       const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
+      if (!auth.users[uname] && getPendingUsers().some((p) => p.username === uname)) {
+        return showToast('Your account request is still pending Admin approval.', 'info');
+      }
       const user = auth.users[uname];
       if (!user || (await sha256(document.getElementById('loginPassword').value)) !== user.hash) return showToast('Invalid credentials.', 'error');
       const session = { username: user.username, role: user.role, label: user.label };
@@ -1465,6 +1448,18 @@
     });
     document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem(STORAGE_KEYS.SESSION); resetTimer(); applySessionUI(null); });
 
+    document.getElementById('localPhotoPicker').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(STORAGE_KEYS.LOCAL_BG, reader.result);
+        applyLocalBgPhoto();
+        showToast('Portal background photo updated.', 'success');
+      };
+      reader.readAsDataURL(file);
+    });
+
     document.querySelectorAll('.filter-btn').forEach((btn) => btn.addEventListener('click', () => {
       activeFilter = btn.dataset.filter;
       document.querySelectorAll('.filter-btn').forEach((b) => b.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${b === btn ? 'bg-slateInk text-white' : 'text-slateInk/75'}`);
@@ -1473,58 +1468,25 @@
     }));
 
     document.getElementById('backToRoomsBtn').addEventListener('click', () => {
-      inSubjectRoom = false;
-      inMistakeRoom = false;
-      randomMockPool = null;
-      examSubmitted = false;
-      examResponses = {};
-      resetTimer();
-      renderSubjects();
-      showToast('Returned to all Subject Rooms.', 'info');
+      inSubjectRoom = false; inMistakeRoom = false; randomMockPool = null; examSubmitted = false; examResponses = {};
+      resetTimer(); renderSubjects(); showToast('Returned to all Subject Rooms.', 'info');
     });
 
-    document.querySelectorAll('.room-mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        roomTestMode = btn.dataset.roomMode;
-        examSubmitted = false;
-        examResponses = {};
-        document.querySelectorAll('.room-mode-btn').forEach((b) => {
-          b.className = `room-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-            b === btn ? 'bg-slateInk text-white' : 'text-slateInk/75 hover:text-slateInk'
-          }`;
-        });
-        document.getElementById('roomModeHint').textContent = roomTestMode === 'exam'
-          ? 'Answers hidden until Submit Early / timer end'
-          : 'Instant answers & explanations shown';
-        renderPracticeWorkspace();
-      });
-    });
+    document.querySelectorAll('.room-mode-btn').forEach((btn) => btn.addEventListener('click', () => {
+      roomTestMode = btn.dataset.roomMode; examSubmitted = false; examResponses = {};
+      document.querySelectorAll('.room-mode-btn').forEach((b) => b.className = `room-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${b === btn ? 'bg-slateInk text-white' : 'text-slateInk/75 hover:text-slateInk'}`);
+      document.getElementById('roomModeHint').textContent = roomTestMode === 'exam' ? 'Answers hidden until Submit Early / timer end' : 'Instant answers & explanations shown';
+      renderPracticeWorkspace();
+    }));
 
-    document.getElementById('openMistakeRoomBtn').addEventListener('click', () => {
-      inMistakeRoom = true;
-      inSubjectRoom = false;
-      renderSubjects();
+    document.getElementById('openMistakeRoomBtn').addEventListener('click', () => { inMistakeRoom = true; inSubjectRoom = false; renderSubjects(); renderMistakeRoom(); });
+    document.getElementById('closeMistakeRoomBtn').addEventListener('click', () => { inMistakeRoom = false; renderSubjects(); });
+    document.querySelectorAll('.mr-tab-btn').forEach((btn) => btn.addEventListener('click', () => {
+      mrActiveTab = btn.dataset.mrTab;
+      document.querySelectorAll('.mr-tab-btn').forEach((b) => b.className = `mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${b === btn ? 'bg-slateInk text-white' : 'text-slateInk/75 hover:text-slateInk'}`);
       renderMistakeRoom();
-    });
-    document.getElementById('closeMistakeRoomBtn').addEventListener('click', () => {
-      inMistakeRoom = false;
-      renderSubjects();
-    });
-    document.querySelectorAll('.mr-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        mrActiveTab = btn.dataset.mrTab;
-        document.querySelectorAll('.mr-tab-btn').forEach((b) => {
-          b.className = `mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-            b === btn ? 'bg-slateInk text-white' : 'text-slateInk/75 hover:text-slateInk'
-          }`;
-        });
-        renderMistakeRoom();
-      });
-    });
-    document.getElementById('mrSubjectFilter').addEventListener('change', (e) => {
-      mrSubjectFilter = e.target.value;
-      renderMistakeRoom();
-    });
+    }));
+    document.getElementById('mrSubjectFilter').addEventListener('change', (e) => { mrSubjectFilter = e.target.value; renderMistakeRoom(); });
 
     document.getElementById('submitEarlyBtn').addEventListener('click', () => {
       resetTimer();
@@ -1537,55 +1499,28 @@
     document.getElementById('prevQBtn').addEventListener('click', () => {
       const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
       const qs = practiceLimit === 'all' ? baseQs : baseQs.slice(0, Number(practiceLimit));
-      activeQuestionIndex = (activeQuestionIndex - 1 + qs.length) % qs.length;
-      resetTimer(); renderPracticeWorkspace();
+      activeQuestionIndex = (activeQuestionIndex - 1 + qs.length) % qs.length; resetTimer(); renderPracticeWorkspace();
     });
     document.getElementById('nextQBtn').addEventListener('click', () => {
       const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
       const qs = practiceLimit === 'all' ? baseQs : baseQs.slice(0, Number(practiceLimit));
-      activeQuestionIndex = (activeQuestionIndex + 1) % qs.length;
-      resetTimer(); renderPracticeWorkspace();
+      activeQuestionIndex = (activeQuestionIndex + 1) % qs.length; resetTimer(); renderPracticeWorkspace();
     });
     document.getElementById('toggleTimerBtn').addEventListener('click', toggleTimer);
     document.getElementById('timerModeSelect').addEventListener('change', resetTimer);
     document.getElementById('practiceCountSelect').addEventListener('change', (e) => {
-      practiceLimit = e.target.value;
-      activeQuestionIndex = 0;
-      renderLiveSidebar();
+      practiceLimit = e.target.value; activeQuestionIndex = 0; renderLiveSidebar();
       if (inSubjectRoom) renderPracticeWorkspace();
-      showToast(`Practice set set to ${practiceLimit === 'all' ? 'All available' : practiceLimit} questions.`, 'info');
     });
-    document.getElementById('startRandom100Btn').addEventListener('click', () => {
-      openOmrMockTest();
-    });
+    document.getElementById('startRandom100Btn').addEventListener('click', openOmrMockTest);
 
-    // =========================================================================
-    // FULL-SCREEN 100Q BOOKLET + INTERACTIVE OMR ENGINE
-    // =========================================================================
-    let omrQuestions = [];
-    let omrAnswers = {};
-    let omrPage = 1;
-    let omrQpp = 8;
-    let omrSeconds = 7200;
-    let omrTimer = null;
-    let omrPaused = false;
-
+    // 100Q Booklet + OMR
+    let omrQuestions = [], omrAnswers = {}, omrPage = 1, omrQpp = 8, omrSeconds = 7200, omrTimer = null, omrPaused = false;
     function openOmrMockTest() {
-      const bank = SUBJECT_PORTALS.flatMap((s) =>
-        s.subPortals.flatMap((sp) =>
-          getQuestionsForSub(sp).map((q) => ({ ...q, _subjId: s.id, _subjTitle: s.title, _subId: sp.id, _subName: sp.name }))
-        )
-      );
+      const bank = SUBJECT_PORTALS.flatMap((s) => s.subPortals.flatMap((sp) => getQuestionsForSub(sp).map((q) => ({ ...q, _subjId: s.id }))));
       const shuffled = [...bank];
-      for (let i = shuffled.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      omrQuestions = shuffled.slice(0, 100);
-      omrAnswers = {};
-      omrPage = 1;
-      omrSeconds = 7200;
-      omrPaused = false;
+      for (let i = shuffled.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
+      omrQuestions = shuffled.slice(0, 100); omrAnswers = {}; omrPage = 1; omrSeconds = 7200; omrPaused = false;
       document.getElementById('omrCandidateName').textContent = currentSession?.label || 'Aspirant';
       document.getElementById('omrPauseBtn').textContent = 'Pause';
       document.getElementById('omrTimerBox').textContent = formatTime(omrSeconds);
@@ -1593,131 +1528,54 @@
       omrTimer = setInterval(() => {
         if (omrPaused) return;
         omrSeconds -= 1;
-        if (omrSeconds <= 0) {
-          evaluateOmrMock('100Q Booklet OMR · Auto-Submit');
-          return;
-        }
+        if (omrSeconds <= 0) { evaluateOmrMock('100Q Booklet OMR · Auto-Submit'); return; }
         document.getElementById('omrTimerBox').textContent = formatTime(omrSeconds);
       }, 1000);
       document.getElementById('omrMockOverlay').classList.remove('hidden');
       renderOmrMock();
-      showToast(`Opened 100Q Booklet & OMR (${omrQuestions.length} Qs loaded from bank).`, 'success');
     }
-
-    function closeOmrMock() {
-      clearInterval(omrTimer);
-      omrTimer = null;
-      document.getElementById('omrMockOverlay').classList.add('hidden');
-    }
-
+    function closeOmrMock() { clearInterval(omrTimer); omrTimer = null; document.getElementById('omrMockOverlay').classList.add('hidden'); }
     function selectOmrOption(qIndex, optText) {
-      const q = omrQuestions[qIndex];
-      if (!q) return;
-      const locked = document.getElementById('omrLockToggle').checked;
-      if (locked && omrAnswers[q.id]) {
-        showToast(`Q.${qIndex + 1} is permanently locked (Confirm lock is on).`, 'info');
-        return;
-      }
-      omrAnswers[q.id] = optText;
-      renderOmrMock();
+      const q = omrQuestions[qIndex]; if (!q) return;
+      if (document.getElementById('omrLockToggle').checked && omrAnswers[q.id]) return showToast(`Q.${qIndex + 1} is locked.`, 'info');
+      omrAnswers[q.id] = optText; renderOmrMock();
     }
-
     function renderOmrMock() {
-      const total = omrQuestions.length;
-      const totalPages = Math.max(1, Math.ceil(total / omrQpp));
+      const total = omrQuestions.length, totalPages = Math.max(1, Math.ceil(total / omrQpp));
       if (omrPage > totalPages) omrPage = totalPages;
-      const start = (omrPage - 1) * omrQpp;
-      const pageItems = omrQuestions.slice(start, start + omrQpp);
+      const start = (omrPage - 1) * omrQpp, pageItems = omrQuestions.slice(start, start + omrQpp);
       const locked = document.getElementById('omrLockToggle').checked;
-
       document.getElementById('omrPageReadout').textContent = `Page ${omrPage} / ${totalPages}`;
-
-      // Left Booklet Questions
       const bookletEl = document.getElementById('omrBookletQuestions');
       bookletEl.innerHTML = pageItems.map((q, offset) => {
-        const idx = start + offset;
-        const chosen = omrAnswers[q.id];
-        return `
-          <div class="border-b border-dashed border-neutral-300 pb-4 space-y-2.5 font-serif text-black">
-            <div class="flex items-start gap-2.5 text-[14px] leading-relaxed">
-              <span class="font-bold font-sans text-xs px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 shrink-0">${idx + 1}.</span>
-              <p class="font-medium">${q.stem}</p>
-            </div>
-            <div class="grid grid-cols-1 gap-1.5 pl-7">
-              ${q.options.map((opt, oi) => {
-                const isSelected = chosen === opt;
-                return `
-                  <button type="button" data-omr-q="${idx}" data-omr-opt="${opt.replace(/"/g, '&quot;')}"
-                    class="text-left px-2.5 py-1.5 rounded text-[13px] flex items-baseline gap-2 border transition ${
-                      isSelected ? 'bg-slateInk text-white border-slateInk font-semibold' : 'bg-white border-neutral-200 hover:bg-neutral-50 text-black'
-                    } ${locked && chosen ? 'cursor-not-allowed' : ''}">
-                    <span class="font-bold shrink-0">(${String.fromCharCode(65 + oi)})</span>
-                    <span>${opt}</span>
-                  </button>`;
-              }).join('')}
-            </div>
-          </div>`;
-      }).join('');
-
-      bookletEl.querySelectorAll('[data-omr-q]').forEach((btn) => {
-        btn.addEventListener('click', () => selectOmrOption(Number(btn.dataset.omrQ), btn.dataset.omrOpt));
-      });
-
-      // Pagination Buttons
-      const pagesEl = document.getElementById('omrPageButtons');
-      pagesEl.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => `
-        <button type="button" data-omr-page="${p}" class="w-7 h-7 rounded-lg text-xs font-semibold border transition ${
-          p === omrPage ? 'bg-slateInk text-white border-slateInk' : 'bg-white text-slateInk border-slateInk/15 hover:bg-parchment'
-        }">${p}</button>`).join('');
-      pagesEl.querySelectorAll('[data-omr-page]').forEach((btn) => {
-        btn.addEventListener('click', () => { omrPage = Number(btn.dataset.omrPage); renderOmrMock(); });
-      });
-
-      // Right OMR Bubble Grid (2 Columns)
-      const mid = Math.ceil(total / 2);
-      const renderCol = (items, offsetStart) => `
-        <div class="rounded-xl border border-slateInk/15 overflow-hidden">
-          <div class="bg-slateInk text-white text-[9px] font-bold px-2 py-1 flex justify-between">
-            <span>Q.NO</span><span class="tracking-[0.65em] pr-0.5">ABCD</span>
-          </div>
-          <div class="divide-y divide-slateInk/10">
-            ${items.map((q, i) => {
-              const qNum = offsetStart + i;
-              const chosen = omrAnswers[q.id];
-              return `
-                <div class="px-1.5 py-1 flex items-center justify-between gap-1 ${qNum >= start && qNum < start + omrQpp ? 'bg-amber-50/70' : 'bg-white'}">
-                  <span class="font-mono text-[10px] font-bold text-slateInk w-5">${String(qNum + 1).padStart(2, '0')}</span>
-                  <div class="flex items-center gap-1">
-                    ${q.options.slice(0, 4).map((opt, oi) => {
-                      const filled = chosen === opt;
-                      return `<button type="button" data-bubble-q="${qNum}" data-bubble-opt="${opt.replace(/"/g, '&quot;')}"
-                        class="omr-bubble ${filled ? 'filled' : ''} ${locked && chosen ? 'locked' : ''}">${String.fromCharCode(65 + oi)}</button>`;
-                    }).join('')}
-                  </div>
-                </div>`;
-            }).join('')}
-          </div>
+        const idx = start + offset, chosen = omrAnswers[q.id];
+        return `<div class="border-b border-dashed border-neutral-300 pb-4 space-y-2.5 font-serif text-black">
+          <div class="flex items-start gap-2.5 text-[14px] leading-relaxed"><span class="font-bold font-sans text-xs px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 shrink-0">${idx + 1}.</span><p class="font-medium">${q.stem}</p></div>
+          <div class="grid grid-cols-1 gap-1.5 pl-7">${q.options.map((opt, oi) => `<button type="button" data-omr-q="${idx}" data-omr-opt="${opt.replace(/"/g, '&quot;')}" class="text-left px-2.5 py-1.5 rounded text-[13px] flex items-baseline gap-2 border transition ${chosen === opt ? 'bg-slateInk text-white border-slateInk font-semibold' : 'bg-white border-neutral-200 hover:bg-neutral-50 text-black'}"><span class="font-bold shrink-0">(${String.fromCharCode(65 + oi)})</span><span>${opt}</span></button>`).join('')}</div>
         </div>`;
-
+      }).join('');
+      bookletEl.querySelectorAll('[data-omr-q]').forEach((btn) => btn.addEventListener('click', () => selectOmrOption(Number(btn.dataset.omrQ), btn.dataset.omrOpt)));
+      const pagesEl = document.getElementById('omrPageButtons');
+      pagesEl.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => `<button type="button" data-omr-page="${p}" class="w-7 h-7 rounded-lg text-xs font-semibold border transition ${p === omrPage ? 'bg-slateInk text-white border-slateInk' : 'bg-white text-slateInk border-slateInk/15 hover:bg-parchment'}">${p}</button>`).join('');
+      pagesEl.querySelectorAll('[data-omr-page]').forEach((btn) => btn.addEventListener('click', () => { omrPage = Number(btn.dataset.omrPage); renderOmrMock(); }));
+      const mid = Math.ceil(total / 2);
+      const renderCol = (items, offsetStart) => `<div class="rounded-xl border border-slateInk/15 overflow-hidden"><div class="bg-slateInk text-white text-[9px] font-bold px-2 py-1 flex justify-between"><span>Q.NO</span><span class="tracking-[0.65em] pr-0.5">ABCD</span></div><div class="divide-y divide-slateInk/10">${items.map((q, i) => {
+        const qNum = offsetStart + i, chosen = omrAnswers[q.id];
+        return `<div class="px-1.5 py-1 flex items-center justify-between gap-1 ${qNum >= start && qNum < start + omrQpp ? 'bg-amber-50/70' : 'bg-white'}"><span class="font-mono text-[10px] font-bold text-slateInk w-5">${String(qNum + 1).padStart(2, '0')}</span><div class="flex items-center gap-1">${q.options.slice(0, 4).map((opt, oi) => `<button type="button" data-bubble-q="${qNum}" data-bubble-opt="${opt.replace(/"/g, '&quot;')}" class="omr-bubble ${chosen === opt ? 'filled' : ''} ${locked && chosen ? 'locked' : ''}">${String.fromCharCode(65 + oi)}</button>`).join('')}</div></div>`;
+      }).join('')}</div></div>`;
       const bubbleEl = document.getElementById('omrBubbleGrid');
       bubbleEl.innerHTML = renderCol(omrQuestions.slice(0, mid), 0) + (total > mid ? renderCol(omrQuestions.slice(mid), mid) : '');
-      bubbleEl.querySelectorAll('[data-bubble-q]').forEach((btn) => {
-        btn.addEventListener('click', () => selectOmrOption(Number(btn.dataset.bubbleQ), btn.dataset.bubbleOpt));
-      });
-
+      bubbleEl.querySelectorAll('[data-bubble-q]').forEach((btn) => btn.addEventListener('click', () => selectOmrOption(Number(btn.dataset.bubbleQ), btn.dataset.bubbleOpt)));
       const marked = Object.keys(omrAnswers).length;
       document.getElementById('omrMarkedCount').textContent = marked;
       document.getElementById('omrBlankCount').textContent = Math.max(0, total - marked);
       document.getElementById('omrProgressBar').style.width = `${total ? Math.round((marked / total) * 100) : 0}%`;
     }
-
     function evaluateOmrMock(label = '100Q Booklet OMR Mock') {
       closeOmrMock();
-      const attempts = getAttempts();
-      let correct = 0, wrong = 0;
+      const attempts = getAttempts(); let correct = 0, wrong = 0;
       omrQuestions.forEach((q) => {
-        const chosen = omrAnswers[q.id];
-        if (!chosen) return;
+        const chosen = omrAnswers[q.id]; if (!chosen) return;
         const isCorrect = chosen === q.answer;
         if (isCorrect) correct += 1; else wrong += 1;
         const prev = attempts[q.id];
@@ -1725,51 +1583,33 @@
         attempts[q.id] = { selected: chosen, correct: isCorrect, status, updatedAt: Date.now() };
       });
       saveAttempts(attempts);
-      const attempted = correct + wrong;
-      const marks = calcMarks(correct, wrong);
-      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+      const attempted = correct + wrong, marks = calcMarks(correct, wrong), acc = attempted ? Math.round((correct / attempted) * 100) : 0;
       const entry = { id: String(Date.now()), subjectId: 'mixed-100q', label, marks, correct, wrong, attempted, acc, time: new Date().toLocaleString() };
-      const history = getResults();
-      history.unshift(entry);
-      saveResults(history.slice(0, 30));
-      renderLatestResult(entry);
-      renderSubjects();
-      showToast(`OMR Evaluated: ${marks.toFixed(2)} marks (${correct} right, ${wrong} wrong). Wrong Qs added to Subject Mistakebooks.`, 'success');
+      const history = getResults(); history.unshift(entry); saveResults(history.slice(0, 30));
+      renderLatestResult(entry); renderSubjects();
+      showToast(`OMR Evaluated: ${marks.toFixed(2)} marks (${correct} right, ${wrong} wrong).`, 'success');
     }
-
-    document.getElementById('omrPauseBtn').addEventListener('click', () => {
-      omrPaused = !omrPaused;
-      document.getElementById('omrPauseBtn').textContent = omrPaused ? 'Resume' : 'Pause';
-    });
+    document.getElementById('omrPauseBtn').addEventListener('click', () => { omrPaused = !omrPaused; document.getElementById('omrPauseBtn').textContent = omrPaused ? 'Resume' : 'Pause'; });
     document.getElementById('omrPrintBtn').addEventListener('click', () => window.print());
     document.getElementById('omrExitBtn').addEventListener('click', closeOmrMock);
     document.getElementById('omrSubmitTopBtn').addEventListener('click', () => evaluateOmrMock());
     document.getElementById('omrEvaluateBtn').addEventListener('click', () => evaluateOmrMock());
     document.getElementById('omrPrevPageBtn').addEventListener('click', () => { if (omrPage > 1) { omrPage -= 1; renderOmrMock(); } });
-    document.getElementById('omrNextPageBtn').addEventListener('click', () => {
-      const totalPages = Math.max(1, Math.ceil(omrQuestions.length / omrQpp));
-      if (omrPage < totalPages) { omrPage += 1; renderOmrMock(); }
-    });
+    document.getElementById('omrNextPageBtn').addEventListener('click', () => { const tp = Math.max(1, Math.ceil(omrQuestions.length / omrQpp)); if (omrPage < tp) { omrPage += 1; renderOmrMock(); } });
     document.getElementById('omrLockToggle').addEventListener('change', renderOmrMock);
-    document.querySelectorAll('.omr-qpp-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        omrQpp = Number(btn.dataset.qpp);
-        omrPage = 1;
-        document.querySelectorAll('.omr-qpp-btn').forEach((b) => {
-          b.className = `omr-qpp-btn px-2.5 py-1 rounded-lg border font-semibold ${b === btn ? 'bg-slateInk text-white' : 'border-slateInk/15 text-slateInk/70'}`;
-        });
-        renderOmrMock();
-      });
-    });
+    document.querySelectorAll('.omr-qpp-btn').forEach((btn) => btn.addEventListener('click', () => {
+      omrQpp = Number(btn.dataset.qpp); omrPage = 1;
+      document.querySelectorAll('.omr-qpp-btn').forEach((b) => b.className = `omr-qpp-btn px-2.5 py-1 rounded-lg border font-semibold ${b === btn ? 'bg-slateInk text-white' : 'border-slateInk/15 text-slateInk/70'}`);
+      renderOmrMock();
+    }));
+
     document.getElementById('reshuffleBtn').addEventListener('click', () => {
       const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
-      shuffleOptions(baseQs[activeQuestionIndex], true);
-      renderPracticeWorkspace();
+      shuffleOptions(baseQs[activeQuestionIndex], true); renderPracticeWorkspace();
     });
     document.getElementById('reattemptBtn').addEventListener('click', () => {
       const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
-      const q = baseQs[activeQuestionIndex];
-      const a = getAttempts(); delete a[q.id]; saveAttempts(a); resetTimer(); renderSubjects(); renderPracticeWorkspace();
+      const q = baseQs[activeQuestionIndex]; const a = getAttempts(); delete a[q.id]; saveAttempts(a); resetTimer(); renderSubjects(); renderPracticeWorkspace();
     });
 
     document.getElementById('noteForm').addEventListener('submit', (e) => {
@@ -1779,36 +1619,28 @@
       saveNotes(notes); document.getElementById('noteText').value = ''; renderNotes();
     });
 
-    // Add Single / Bulk Questions
+    // Add Single / Bulk Questions (auto-skips # comment lines)
     document.getElementById('openAddQuestionBtn').addEventListener('click', () => {
       const sel = document.getElementById('newQTarget');
       sel.innerHTML = SUBJECT_PORTALS.flatMap((s) => s.subPortals.map((sp) => `<option value="${sp.id}">${s.title} · ${sp.name}</option>`)).join('');
-      sel.value = activeSubId;
-      document.getElementById('addQuestionModal').classList.remove('hidden');
+      sel.value = activeSubId; document.getElementById('addQuestionModal').classList.remove('hidden');
     });
     document.getElementById('closeAddQuestionBtn').addEventListener('click', () => document.getElementById('addQuestionModal').classList.add('hidden'));
     document.getElementById('addQuestionForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const targetSubId = document.getElementById('newQTarget').value;
-      const format = document.getElementById('newQFormat').value;
-      const allCustom = getCustomQuestions();
-      const bucket = allCustom[targetSubId] || [];
-      let added = 0;
-
+      const targetSubId = document.getElementById('newQTarget').value, format = document.getElementById('newQFormat').value;
+      const allCustom = getCustomQuestions(), bucket = allCustom[targetSubId] || []; let added = 0;
       const stem = document.getElementById('newQStem').value.trim();
       if (stem) {
         const opts = ['newQOptA', 'newQOptB', 'newQOptC', 'newQOptD'].map((id) => document.getElementById(id).value.trim()).filter(Boolean);
         const correctText = document.getElementById('newQCorrectText').value.trim();
-        if (opts.length < 2 || !opts.includes(correctText)) {
-          return showToast('Correct answer must exactly match one of the options.', 'error');
-        }
+        if (opts.length < 2 || !opts.includes(correctText)) return showToast('Correct answer must match one option.', 'error');
         bucket.push({ id: `custom_${Date.now()}_${added}`, format, stem, options: opts, answer: correctText, explanation: document.getElementById('newQExp').value.trim() || 'Custom question.' });
         added += 1;
       }
-
       const bulk = document.getElementById('bulkQInput').value.trim();
       if (bulk) {
-        bulk.split('\n').map((l) => l.trim()).filter(Boolean).forEach((line, idx) => {
+        bulk.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).forEach((line, idx) => {
           const parts = line.split('|').map((p) => p.trim());
           if (parts.length < 6) return;
           const [bStem, o1, o2, o3, o4, bAns, bExp] = parts;
@@ -1818,54 +1650,62 @@
           added += 1;
         });
       }
-
       if (!added) return showToast('Enter a valid single question or bulk lines.', 'error');
-      allCustom[targetSubId] = bucket;
-      localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(allCustom));
-      document.getElementById('addQuestionForm').reset();
-      document.getElementById('addQuestionModal').classList.add('hidden');
-      renderSubjects();
-      if (inSubjectRoom) renderPracticeWorkspace();
+      allCustom[targetSubId] = bucket; localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(allCustom));
+      document.getElementById('addQuestionForm').reset(); document.getElementById('addQuestionModal').classList.add('hidden');
+      renderSubjects(); if (inSubjectRoom) renderPracticeWorkspace();
       showToast(`Added ${added} question(s) to portal.`, 'success');
     });
 
-    // Mistakebook (Scoped to Subject Room or Global)
+    document.getElementById('exportQuestionsBtn').addEventListener('click', () => {
+      const data = getCustomQuestions();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'questions.json'; a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported questions.json — upload it beside index.html on GitHub.', 'success');
+    });
+    document.getElementById('importQuestionsInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0]; if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(parsed));
+        renderSubjects(); if (inSubjectRoom) renderPracticeWorkspace();
+        showToast('Imported questions.json successfully.', 'success');
+      } catch {
+        showToast('Invalid questions.json file.', 'error');
+      }
+    });
+
+    // Mistakebook Modal
     function renderMistakebookModal() {
       const attempts = getAttempts();
       const targetSubjects = mistakeScopeSubjectId ? SUBJECT_PORTALS.filter((s) => s.id === mistakeScopeSubjectId) : SUBJECT_PORTALS;
       document.getElementById('mistakebookTitle').textContent = mistakeScopeSubjectId ? `${targetSubjects[0].title} — Room Mistakebook` : 'All Subjects Mistakebook';
       const html = targetSubjects.map((subj) => {
-        const items = subj.subPortals.flatMap((sp) =>
-          getQuestionsForSub(sp)
-            .filter((q) => {
-              const r = attempts[q.id];
-              if (r?.status !== 'mistake') return false;
-              return activeReasonFilter === 'all' || (r.reason || 'Unassigned') === activeReasonFilter;
-            })
-            .map((q) => ({ sp, q, rec: attempts[q.id] }))
-        );
+        const items = subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => {
+          const r = attempts[q.id]; if (r?.status !== 'mistake') return false;
+          return activeReasonFilter === 'all' || (r.reason || 'Unassigned') === activeReasonFilter;
+        }).map((q) => ({ sp, q, rec: attempts[q.id] })));
         if (!items.length) return '';
         return `<div class="rounded-2xl border border-slateInk/10 bg-ivory p-4 space-y-2"><h4 class="font-serif text-lg font-semibold">${subj.title} (${items.length})</h4>${items.map(({ sp, q, rec }) => `<div class="p-3 rounded-xl bg-white border border-terracotta/20 space-y-2 text-xs"><div class="flex items-start justify-between gap-3"><div class="space-y-1"><span class="font-semibold text-terracotta">${sp.name}</span><p class="font-medium">${q.stem}</p><p class="text-sage">Answer: ${q.answer}</p></div><button type="button" data-jump="${subj.id}|${sp.id}|${q.id}" class="px-3 py-1.5 rounded-lg bg-terracotta text-white font-semibold shrink-0">Repractice</button></div><div class="flex items-center gap-2 pt-1 border-t border-slateInk/5"><span class="text-slateInk/55">Reason:</span><select data-reason-q="${q.id}" class="px-2 py-1 rounded-lg border border-slateInk/15 bg-ivory text-[11px] font-medium"><option value="">Tag reason...</option>${['Recalling issue', 'Source issue', 'Reading issue', 'Application/focus'].map((lbl) => `<option value="${lbl}" ${rec.reason === lbl ? 'selected' : ''}>${lbl}</option>`).join('')}</select></div></div>`).join('')}</div>`;
       }).filter(Boolean).join('');
       document.getElementById('mistakebookContent').innerHTML = html || `<p class="text-sm text-slateInk/60 text-center py-8">No mistakes match this filter.</p>`;
       document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => { const [s, sp, q] = b.dataset.jump.split('|'); document.getElementById('mistakebookModal').classList.add('hidden'); jumpToQuestion(s, sp, q); }));
-      document.querySelectorAll('[data-reason-q]').forEach((sel) => sel.addEventListener('change', () => {
-        const a = getAttempts();
-        if (a[sel.dataset.reasonQ]) { a[sel.dataset.reasonQ].reason = sel.value; saveAttempts(a); showToast('Mistake reason saved.', 'info'); }
-      }));
+      document.querySelectorAll('[data-reason-q]').forEach((sel) => sel.addEventListener('change', () => { const a = getAttempts(); if (a[sel.dataset.reasonQ]) { a[sel.dataset.reasonQ].reason = sel.value; saveAttempts(a); showToast('Mistake reason saved.', 'info'); } }));
     }
     document.querySelectorAll('.reason-filter-btn').forEach((btn) => btn.addEventListener('click', () => {
       activeReasonFilter = btn.dataset.reasonFilter;
-      document.querySelectorAll('.reason-filter-btn').forEach((b) => {
-        b.className = `reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold ${b === btn ? 'bg-slateInk text-white' : 'bg-ivory border border-slateInk/15 text-slateInk'}`;
-      });
+      document.querySelectorAll('.reason-filter-btn').forEach((b) => b.className = `reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold ${b === btn ? 'bg-slateInk text-white' : 'bg-ivory border border-slateInk/15 text-slateInk'}`);
       renderMistakebookModal();
     }));
     document.getElementById('openMistakebookBtn').addEventListener('click', () => { mistakeScopeSubjectId = null; renderMistakebookModal(); document.getElementById('mistakebookModal').classList.remove('hidden'); });
     document.getElementById('roomMistakebookBtn').addEventListener('click', () => { mistakeScopeSubjectId = getActiveSubject().id; renderMistakebookModal(); document.getElementById('mistakebookModal').classList.remove('hidden'); });
     document.getElementById('closeMistakebookBtn').addEventListener('click', () => document.getElementById('mistakebookModal').classList.add('hidden'));
 
-    // Revision Queue (Scoped to Subject Room or Global)
+    // Revision Queue Modal
     function renderRevisionModal() {
       const attempts = getAttempts();
       const targetSubjects = revisionScopeSubjectId ? SUBJECT_PORTALS.filter((s) => s.id === revisionScopeSubjectId) : SUBJECT_PORTALS;
@@ -1878,7 +1718,7 @@
     document.getElementById('roomRevisionBtn').addEventListener('click', () => { revisionScopeSubjectId = getActiveSubject().id; renderRevisionModal(); document.getElementById('revisionModal').classList.remove('hidden'); });
     document.getElementById('closeRevisionBtn').addEventListener('click', () => document.getElementById('revisionModal').classList.add('hidden'));
 
-    // Strength & Priority Analysis
+    // Strength & Priority Modal
     document.getElementById('openStrengthBtn').addEventListener('click', () => {
       const attempts = getAttempts();
       const ranked = SUBJECT_PORTALS.map((subj) => {
@@ -1896,7 +1736,50 @@
     });
     document.getElementById('closeStrengthBtn').addEventListener('click', () => document.getElementById('strengthModal').classList.add('hidden'));
 
-    // Admin Password Modal (Strict Admin Guard)
+    // Admin Registration Requests Room
+    function renderRequestsModal() {
+      const pending = getPendingUsers();
+      const listEl = document.getElementById('requestsList');
+      if (!pending.length) {
+        listEl.innerHTML = `<p class="text-sm text-slateInk/60 text-center py-8">No pending user registration requests right now.</p>`;
+        return;
+      }
+      listEl.innerHTML = pending.map((req) => `
+        <div class="p-4 rounded-2xl bg-ivory border border-slateInk/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="font-semibold text-sm text-slateInk">${req.label} <span class="font-mono text-xs text-slateInk/60">(@${req.username})</span></p>
+            <p class="text-[11px] text-slateInk/55">Requested: ${req.requestedAt}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-approve-user="${req.username}" class="px-3.5 py-1.5 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage/90 transition">Approve</button>
+            <button type="button" data-reject-user="${req.username}" class="px-3.5 py-1.5 rounded-xl border border-terracotta/40 text-terracotta text-xs font-semibold hover:bg-terracotta hover:text-white transition">Reject</button>
+          </div>
+        </div>`).join('');
+      listEl.querySelectorAll('[data-approve-user]').forEach((btn) => btn.addEventListener('click', async () => {
+        if (currentSession?.role !== 'admin') return;
+        const uname = btn.dataset.approveUser, list = getPendingUsers(), idx = list.findIndex((r) => r.username === uname);
+        if (idx === -1) return;
+        const [req] = list.splice(idx, 1);
+        const auth = await ensureDefaultAuth();
+        auth.users[req.username] = { username: req.username, role: 'user', label: req.label, hash: req.hash };
+        localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(auth));
+        savePendingUsers(list); renderRequestsModal();
+        showToast(`Approved ${req.label} (@${req.username}). Export auth.json to sync to GitHub Pages.`, 'success');
+      }));
+      listEl.querySelectorAll('[data-reject-user]').forEach((btn) => btn.addEventListener('click', () => {
+        if (currentSession?.role !== 'admin') return;
+        const uname = btn.dataset.rejectUser;
+        savePendingUsers(getPendingUsers().filter((r) => r.username !== uname));
+        renderRequestsModal(); showToast(`Rejected request for @${uname}.`, 'info');
+      }));
+    }
+    document.getElementById('openRequestsModalBtn').addEventListener('click', () => {
+      if (currentSession?.role !== 'admin') return showToast('Admin only.', 'error');
+      renderRequestsModal(); document.getElementById('requestsModal').classList.remove('hidden');
+    });
+    document.getElementById('closeRequestsModalBtn').addEventListener('click', () => document.getElementById('requestsModal').classList.add('hidden'));
+
+    // Admin Password Modal
     document.getElementById('openAuthModalBtn').addEventListener('click', async () => {
       if (currentSession?.role !== 'admin') return showToast('Admin only.', 'error');
       const auth = await ensureDefaultAuth();
@@ -1933,35 +1816,11 @@
     window.addEventListener('online', syncOnlineGate);
     window.addEventListener('offline', syncOnlineGate);
 
-    // Local Photo Picker so your photos reflect immediately inside the portal
-    function applySavedPhoto() {
-      const saved = localStorage.getItem('pailot_portal_bg_photo');
-      if (!saved) return;
-      const amb = document.getElementById('ambientBgPhoto');
-      const lgn = document.getElementById('loginBgPhoto');
-      if (amb) { amb.src = saved; amb.style.display = 'block'; }
-      if (lgn) { lgn.src = saved; lgn.style.display = 'block'; }
-    }
-    document.getElementById('photoPickerInput')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem('pailot_portal_bg_photo', reader.result);
-          applySavedPhoto();
-          showToast('Background photo updated in portal!', 'success');
-        } catch {
-          showToast('Image too large for browser storage. Try a smaller photo.', 'error');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
     (async function init() {
       syncOnlineGate();
-      applySavedPhoto();
+      applyLocalBgPhoto();
       await ensureDefaultAuth();
+      await loadRemoteQuestions();
       document.getElementById('loginUsername').value = 'admin';
       try { const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)); if (s?.role) applySessionUI(s); } catch {}
     })();
