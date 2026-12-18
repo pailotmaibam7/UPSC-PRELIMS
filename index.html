@@ -909,8 +909,8 @@
       document.getElementById('offlineOverlay').classList.toggle('hidden', navigator.onLine);
     }
 
-    function applyLocalBgPhoto() {
-      const dataUrl = localStorage.getItem(STORAGE_KEYS.LOCAL_BG);
+    function applyLocalBgPhoto(customDataUrl = null) {
+      const dataUrl = customDataUrl || localStorage.getItem(STORAGE_KEYS.LOCAL_BG);
       if (!dataUrl) return;
       ['ambientBgPhoto', 'loginBgPhoto'].forEach((id) => {
         const img = document.getElementById(id);
@@ -1452,10 +1452,16 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        localStorage.setItem(STORAGE_KEYS.LOCAL_BG, reader.result);
-        applyLocalBgPhoto();
-        showToast('Portal background photo updated.', 'success');
+      reader.onload = async () => {
+        const dataUrl = reader.result;
+        localStorage.setItem(STORAGE_KEYS.LOCAL_BG, dataUrl);
+        applyLocalBgPhoto(dataUrl);
+        if (window.portalCloud?.savePortalPhoto) {
+          await window.portalCloud.savePortalPhoto(dataUrl);
+          showToast('Portal photo synced online in real time.', 'success');
+        } else {
+          showToast('Portal background photo updated locally.', 'success');
+        }
       };
       reader.readAsDataURL(file);
     });
@@ -1824,6 +1830,74 @@
       document.getElementById('loginUsername').value = 'admin';
       try { const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)); if (s?.role) applySessionUI(s); } catch {}
     })();
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pailot-prelims-portal';
+    const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : '';
+
+    if (rawConfig) {
+      try {
+        const firebaseConfig = JSON.parse(rawConfig);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const portalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portal_state', 'shared');
+
+        window.portalCloud = {
+          async savePortalPhoto(dataUrl) {
+            if (!auth.currentUser || dataUrl.length > 900000) return;
+            await setDoc(portalDocRef, { bgPhoto: dataUrl, updatedAt: Date.now() }, { merge: true });
+          },
+          async syncQuestions(customQs) {
+            if (!auth.currentUser) return;
+            await setDoc(portalDocRef, { customQuestions: customQs, updatedAt: Date.now() }, { merge: true });
+          },
+          async syncNotes(notes) {
+            if (!auth.currentUser) return;
+            await setDoc(portalDocRef, { notes, updatedAt: Date.now() }, { merge: true });
+          },
+          async syncPendingUsers(pendingUsers) {
+            if (!auth.currentUser) return;
+            await setDoc(portalDocRef, { pendingUsers, updatedAt: Date.now() }, { merge: true });
+          }
+        };
+
+        onSnapshot(portalDocRef, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (data.bgPhoto) {
+            localStorage.setItem(STORAGE_KEYS.LOCAL_BG, data.bgPhoto);
+            applyLocalBgPhoto(data.bgPhoto);
+          }
+          if (data.customQuestions) {
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(data.customQuestions));
+            if (currentSession) {
+              renderSubjects();
+              if (inSubjectRoom) renderPracticeWorkspace();
+            }
+          }
+          if (Array.isArray(data.notes)) {
+            localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(data.notes));
+            if (currentSession) renderNotes();
+          }
+          if (Array.isArray(data.pendingUsers)) {
+            localStorage.setItem(STORAGE_KEYS.PENDING_USERS, JSON.stringify(data.pendingUsers));
+            updatePendingReqBadge();
+          }
+        }, () => {});
+      } catch {}
+    }
   </script>
 </body>
 </html>
