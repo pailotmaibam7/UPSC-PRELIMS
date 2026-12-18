@@ -30,15 +30,22 @@
   </script>
   <style>
     body {
-      background-color: #FAF7F2;
+      background-color: #F4F7FB;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(129, 140, 248, 0.16) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.14) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(167, 139, 250, 0.14) 0px, transparent 50%);
+      background-attachment: fixed;
       color: #1E293B;
       font-family: 'Inter', system-ui, sans-serif;
     }
     .editorial-card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(30, 41, 59, 0.1);
-      box-shadow: 0 6px 24px rgba(30, 41, 59, 0.04);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 32px rgba(30, 41, 59, 0.06);
     }
     .ambient-photo {
       position: fixed;
@@ -48,6 +55,15 @@
       object-fit: cover;
       pointer-events: none;
       z-index: -1;
+    }
+    .brand-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='20' y='120' transform='rotate(-24 180 110)' fill='%231E293B' font-family='Georgia, serif' font-size='20' font-weight='700' letter-spacing='2'%3EPailot Prelims Tech Portal%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
     }
     .subtle-scroll::-webkit-scrollbar {
       width: 6px;
@@ -105,8 +121,8 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-terracotta/20 selection:text-slateInk relative">
   <!-- Low-Opacity Ambient Background Photo (drop your uploaded photo in ./assets/bg-dashboard.jpg) -->
-  <img src="./assets/bg-dashboard.jpg" alt="" onerror="this.style.display='none'" class="ambient-photo opacity-[0.06]" />
-
+  <img id="ambientBgPhoto" src="./assets/bg-dashboard.jpg" alt="" onerror="this.style.display='none'" class="ambient-photo opacity-[0.08]" />
+  <div class="brand-watermark" aria-hidden="true"></div>
   <!-- Toast Notifications -->
   <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
@@ -137,7 +153,7 @@
     <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 editorial-card rounded-3xl overflow-hidden">
       <!-- Left Editorial Panel: Clean UPSC Emblem & Low-Opacity Personal Study Backdrop -->
       <div class="lg:col-span-6 relative bg-slateInk text-ivory p-8 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden">
-        <img src="./assets/bg-login.png" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity" />
+        <img id="loginBgPhoto" src="./assets/bg-login.png" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity" />
         <div class="absolute inset-0 bg-gradient-to-t from-slateInk via-slateInk/80 to-slateInk/60"></div>
 
         <div class="relative z-10 space-y-5">
@@ -149,7 +165,7 @@
               </svg>
             </div>
             <div>
-              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">Civil Services Exam</p>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">Pailot Prelims Tech Portal</p>
               <p class="font-serif text-xl font-semibold tracking-tight">UPSC Prelims Portal</p>
             </div>
           </div>
@@ -254,7 +270,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div class="space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-terracotta/12 text-terracotta text-xs font-semibold">UPSC CSE Prelims</span>
+            <span class="px-2.5 py-1 rounded-full bg-terracotta/12 text-terracotta text-xs font-semibold">Pailot Prelims Tech Portal</span>
             <span id="rolePill" class="px-2.5 py-1 rounded-full bg-sage/15 text-sage text-xs font-semibold uppercase"></span>
           </div>
           <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-slateInk">
@@ -286,6 +302,10 @@
           <button type="button" id="openAuthModalBtn" class="hidden px-4 py-2.5 rounded-xl bg-slateInk hover:bg-slateInk/90 text-white text-xs sm:text-sm font-semibold transition">
             Password &amp; Auth JSON
           </button>
+          <label class="px-4 py-2.5 rounded-xl border border-indigo-300/60 bg-indigo-50/70 hover:bg-indigo-600 hover:text-white text-indigo-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Set Photos
+            <input id="photoPickerInput" type="file" accept="image/*" class="hidden" />
+          </label>
           <button type="button" id="logoutBtn" class="px-4 py-2.5 rounded-xl border border-terracotta/30 text-terracotta hover:bg-terracotta hover:text-white text-xs sm:text-sm font-semibold transition">
             Sign Out
           </button>
@@ -551,7 +571,12 @@
         <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta/90 transition">Update SHA-256 Password Hash</button>
       </form>
       <div class="pt-4 border-t border-slateInk/10 space-y-3">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-slateInk/70">GitHub Cloud Sync (All Devices)</h4>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slateInk/70">How to Update Passwords on Server (GitHub Pages)</h4>
+        <ol class="text-[11px] text-slateInk/70 list-decimal list-inside space-y-1 bg-ivory p-3 rounded-xl border border-slateInk/10">
+          <li>Select <strong>Admin</strong> or any <strong>Friend/User</strong> above, enter a new password, and click <strong>Update SHA-256 Password Hash</strong>.</li>
+          <li>Click <strong>Export auth.json</strong> below to download the updated password file.</li>
+          <li>Upload/commit <code>auth.json</code> into the <strong>same GitHub folder</strong> as <code>index.html</code>. Everyone on every device will automatically use the new passwords when they open the portal.</li>
+        </ol>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="exportAuthBtn" class="px-4 py-2 rounded-xl bg-slateInk text-white text-xs font-semibold">Export auth.json</button>
           <label class="px-4 py-2 rounded-xl border border-slateInk/20 bg-ivory text-slateInk text-xs font-semibold cursor-pointer hover:bg-parchment">
@@ -1237,7 +1262,35 @@
           }).join('')}
         </div>
         ${showFeedback && prior ? `<div class="mt-3 p-3.5 border-l-2 border-black bg-[#F4F1EA] font-sans text-xs sm:text-sm text-neutral-800"><strong>Explanation:</strong> ${q.explanation}</div>` : ''}
+        ${!randomMockPool ? `
+        <div class="mt-4 pt-3 border-t border-black/15 flex flex-wrap items-center gap-2 font-sans text-xs">
+          <span class="font-semibold text-neutral-700">Move question to:</span>
+          <select id="moveQTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-black/20 bg-white text-xs font-medium">
+            ${SUBJECT_PORTALS.flatMap((s) => s.subPortals.map((sp) => `<option value="${sp.id}" ${sp.id === sub.id ? 'selected' : ''}>${s.title} · ${sp.name}</option>`)).join('')}
+          </select>
+          <button type="button" id="moveQBtn" class="px-3.5 py-1.5 rounded-lg bg-slateInk text-white font-semibold hover:bg-slateInk/90 transition">Move</button>
+        </div>` : ''}
       `;
+      const moveBtn = document.getElementById('moveQBtn');
+      if (moveBtn) {
+        moveBtn.addEventListener('click', () => {
+          const destSubId = document.getElementById('moveQTargetSelect').value;
+          if (destSubId === sub.id) return showToast('Question is already in this sub-subject.', 'info');
+          if (!q.id.startsWith('custom_')) return showToast('Built-in starter questions cannot be moved; only your uploaded/custom questions can.', 'info');
+          const allCustom = getCustomQuestions();
+          const fromList = allCustom[sub.id] || [];
+          const qIdx = fromList.findIndex((item) => item.id === q.id);
+          if (qIdx === -1) return showToast('Could not locate custom question.', 'error');
+          const [moved] = fromList.splice(qIdx, 1);
+          allCustom[sub.id] = fromList;
+          allCustom[destSubId] = [...(allCustom[destSubId] || []), moved];
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(allCustom));
+          activeQuestionIndex = 0;
+          renderSubjects();
+          renderPracticeWorkspace();
+          showToast('Moved question to the selected Subject / Sub-Subject!', 'success');
+        });
+      }
       cardEl.querySelectorAll('[data-opt]').forEach((btn) => btn.addEventListener('click', () => {
         const chosen = btn.dataset.opt;
         if (isExam && !examSubmitted) {
@@ -1880,8 +1933,34 @@
     window.addEventListener('online', syncOnlineGate);
     window.addEventListener('offline', syncOnlineGate);
 
+    // Local Photo Picker so your photos reflect immediately inside the portal
+    function applySavedPhoto() {
+      const saved = localStorage.getItem('pailot_portal_bg_photo');
+      if (!saved) return;
+      const amb = document.getElementById('ambientBgPhoto');
+      const lgn = document.getElementById('loginBgPhoto');
+      if (amb) { amb.src = saved; amb.style.display = 'block'; }
+      if (lgn) { lgn.src = saved; lgn.style.display = 'block'; }
+    }
+    document.getElementById('photoPickerInput')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem('pailot_portal_bg_photo', reader.result);
+          applySavedPhoto();
+          showToast('Background photo updated in portal!', 'success');
+        } catch {
+          showToast('Image too large for browser storage. Try a smaller photo.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
     (async function init() {
       syncOnlineGate();
+      applySavedPhoto();
       await ensureDefaultAuth();
       document.getElementById('loginUsername').value = 'admin';
       try { const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)); if (s?.role) applySessionUI(s); } catch {}
