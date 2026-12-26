@@ -674,43 +674,38 @@
     </div>
   </div>
 
-  <div id="supabaseModal" class="hidden fixed inset-0 z-[85] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xl editorial-card rounded-3xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-white">Supabase Cloud Sync</h3>
-          <p class="text-xs text-slate-300">Auto-sync Current Affairs notes, MCQs, batches, attempts, and history across devices.</p>
+  <div id="supabaseModal" class="hidden fixed inset-0 z-[85] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">Supabase Cloud Link</h3>
+          <span id="caSupaModalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200">Not Connected</span>
         </div>
-        <button type="button" id="closeSupabaseModalBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
+        <button type="button" id="closeSupabaseModalBtn" class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">Close</button>
       </div>
-      <div class="space-y-3 text-xs">
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Paste your <strong>Project URL</strong> and <strong>Anon Public Key</strong> from Supabase (<em>Settings &rarr; API</em>) to enable live sync across devices and auto-push examples, case studies &amp; judgments to your Sociology portal.
+      </p>
+      <div class="space-y-4">
         <div>
-          <label for="caSupabaseUrlInput" class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Supabase Project URL</label>
-          <input id="caSupabaseUrlInput" type="url" placeholder="https://your-project.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-white" />
+          <label for="caSupabaseUrlInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Supabase Project URL</label>
+          <input id="caSupabaseUrlInput" type="url" placeholder="https://xxxx.supabase.co" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
         </div>
         <div>
-          <label for="caSupabaseKeyInput" class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Supabase Anon Key</label>
-          <input id="caSupabaseKeyInput" type="password" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-white" />
+          <label for="caSupabaseKeyInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Supabase Anon Public Key</label>
+          <input id="caSupabaseKeyInput" type="text" placeholder="sb_publishable_... or eyJ..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slate-900/20" />
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="saveCaSupabaseBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition force-white">Save &amp; Connect</button>
-          <button type="button" id="pullCaSupabaseBtn" class="py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold transition">Pull Now</button>
-          <button type="button" id="pushCaSupabaseBtn" class="py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold transition">Push Now</button>
-          <button type="button" id="disconnectCaSupabaseBtn" class="py-2.5 px-4 rounded-xl border border-rose-400/40 text-rose-200 hover:bg-rose-500 hover:text-white font-semibold transition">Disconnect</button>
-        </div>
-        <p id="caSupabaseStatusText" class="text-slate-300"></p>
       </div>
-      <div class="pt-3 border-t border-white/10 space-y-1.5">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">SQL Table (Run once in Supabase SQL Editor)</p>
-        <textarea rows="8" readonly class="w-full p-3 rounded-xl bg-black/45 border border-white/10 font-mono text-[11px] text-emerald-200">create table if not exists ca_portal_progress (
-  username text primary key,
-  notes jsonb not null default '[]'::jsonb,
-  mcqs jsonb not null default '[]'::jsonb,
-  batches jsonb not null default '[]'::jsonb,
-  attempts jsonb not null default '{}'::jsonb,
-  history jsonb not null default '[]'::jsonb,
-  updated_at timestamptz not null default now()
-);</textarea>
+      <div class="flex items-center justify-between pt-3 border-t border-slate-200 gap-2 flex-wrap">
+        <span id="caSupabaseStatusText" class="text-xs text-slate-500">Last cloud sync: Never</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="pullCaSupabaseBtn" class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition">Pull Now</button>
+          <button type="button" id="pushCaSupabaseBtn" class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition">Sync Now</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button type="button" id="disconnectCaSupabaseBtn" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition force-white">Disconnect</button>
+        <button type="button" id="saveCaSupabaseBtn" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition force-white">Save &amp; Connect</button>
       </div>
     </div>
   </div>
@@ -1747,82 +1742,145 @@ STRICT RULES:
       startLiveFactFeed();
     })();
 
-    // === SUPABASE CLOUD SYNC, DEDUPLICATION & WIRING ===
+    // === SUPABASE CLOUD SYNC (ONE-BRAIN sfg_portal_state) & AUTO-PUSH TO SOCIOLOGY PORTAL ===
     const CA_SUPABASE_CFG_KEY = 'pailot_ca_supabase_cfg_v1';
+    const SOC_BRIDGE_ROW_ID = 'ca_to_sociology_bridge__upsc-2027-warriors';
     let caSupabaseClient = null;
     let caPushTimer = null;
 
-    function updateCaSyncBadge(t) {
+    function updateCaSyncBadge(t, connected = null) {
       const el = document.getElementById('cloudSyncStatus');
       if (el) el.textContent = t;
+      const badge = document.getElementById('caSupaModalBadge');
+      if (badge && connected !== null) {
+        badge.textContent = connected ? 'Connected to Supabase' : 'Not Connected';
+        badge.className = connected
+          ? 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200'
+          : 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200';
+      }
     }
+
     function initCaSupabase() {
       const cfg = readJSON(CA_SUPABASE_CFG_KEY, { url: '', key: '' });
       if (cfg.url && cfg.key && window.supabase?.createClient) {
         caSupabaseClient = window.supabase.createClient(cfg.url, cfg.key);
-        updateCaSyncBadge('On');
+        updateCaSyncBadge('On', true);
         return true;
       }
       caSupabaseClient = null;
-      updateCaSyncBadge('Off');
+      updateCaSyncBadge('Off', false);
       return false;
     }
-    function scheduleCaCloudPush() {
-      if (!caSupabaseClient || !currentSession?.username || currentSession.role === 'guest') return;
-      clearTimeout(caPushTimer);
-      caPushTimer = setTimeout(() => pushCaToSupabase(true), 1200);
+
+    function getCaRowId() {
+      return `ca_portal_state__${currentSession?.username || 'pailotmaibam7'}`;
     }
+
+    async function pushCaBridgeToSociology(notes) {
+      try {
+        const list = (Array.isArray(notes) ? notes : getNotes()).slice(0, 80).map((n) => ({
+          id: n.id,
+          month: n.month || '',
+          subject: n.subject || 'polity',
+          tag: n.isPolityLegal ? 'Polity Legal / Judgment' : subjectLabel(n.subject),
+          title: n.title || '',
+          facts: getFactBullets(n),
+          text: `${n.title || ''}: ${getFactBullets(n).slice(0, 2).join(' ')}`.trim()
+        }));
+        // 1. Same-origin localStorage bridge
+        localStorage.setItem('pailot_soc_ca_bridge_v1', JSON.stringify(list));
+        // 2. Cross-device Supabase bridge row (read automatically by Sociology Master Room)
+        if (caSupabaseClient) {
+          await caSupabaseClient.from('sfg_portal_state').upsert({
+            id: SOC_BRIDGE_ROW_ID,
+            data: { items: list, updatedAt: new Date().toISOString() },
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'id' });
+        }
+      } catch (err) {
+        console.warn('CA->Sociology bridge push warning:', err);
+      }
+    }
+
+    function scheduleCaCloudPush() {
+      clearTimeout(caPushTimer);
+      caPushTimer = setTimeout(() => {
+        pushCaBridgeToSociology(getNotes());
+        if (caSupabaseClient && currentSession?.username && currentSession.role !== 'guest') {
+          pushCaToSupabase(true);
+        }
+      }, 900);
+    }
+
     async function pushCaToSupabase(silent = false) {
       if (!caSupabaseClient || !currentSession?.username || currentSession.role === 'guest') {
-        if (!silent) showToast('Sign in with a non-guest account to sync.', 'info');
+        if (!silent) showToast('Connect Supabase & sign in to sync.', 'info');
         return;
       }
-      updateCaSyncBadge('Syncing…');
+      updateCaSyncBadge('Syncing…', true);
+      const nowIso = new Date().toISOString();
       const payload = {
-        username: currentSession.username,
-        notes: getNotes(),
-        mcqs: getMcqs(),
-        batches: getBatches(),
-        attempts: getAttempts(),
-        history: getHistory(),
-        updated_at: new Date().toISOString()
+        id: getCaRowId(),
+        data: {
+          username: currentSession.username,
+          notes: getNotes(),
+          mcqs: getMcqs(),
+          batches: getBatches(),
+          attempts: getAttempts(),
+          history: getHistory(),
+          updated_at: nowIso
+        },
+        updated_at: nowIso
       };
-      const { error } = await caSupabaseClient.from('ca_portal_progress').upsert(payload, { onConflict: 'username' });
+      const { error } = await caSupabaseClient.from('sfg_portal_state').upsert(payload, { onConflict: 'id' });
       if (error) {
-        updateCaSyncBadge('Error');
+        updateCaSyncBadge('Error', false);
+        const st = document.getElementById('caSupabaseStatusText');
+        if (st) st.textContent = `Sync error: ${error.message}`;
         if (!silent) showToast(`Cloud push failed: ${error.message}`, 'error');
         return;
       }
-      updateCaSyncBadge('On');
-      if (!silent) showToast('Synced Current Affairs progress to Supabase.', 'success');
+      await pushCaBridgeToSociology(getNotes());
+      updateCaSyncBadge('On', true);
+      const st = document.getElementById('caSupabaseStatusText');
+      if (st) st.textContent = `Last cloud sync: Pushed ${new Date().toLocaleTimeString()}`;
+      if (!silent) showToast('Synced CA portal & auto-pushed examples/judgments to Sociology portal.', 'success');
     }
+
     async function pullCaFromSupabase(silent = false) {
       if (!caSupabaseClient || !currentSession?.username || currentSession.role === 'guest') {
-        if (!silent) showToast('Sign in with a non-guest account to pull.', 'info');
+        if (!silent) showToast('Connect Supabase & sign in to pull.', 'info');
         return;
       }
-      updateCaSyncBadge('Pulling…');
-      const { data, error } = await caSupabaseClient.from('ca_portal_progress').select('*').eq('username', currentSession.username).maybeSingle();
+      updateCaSyncBadge('Pulling…', true);
+      const { data: row, error } = await caSupabaseClient.from('sfg_portal_state').select('data,updated_at').eq('id', getCaRowId()).maybeSingle();
       if (error) {
-        updateCaSyncBadge('Error');
+        updateCaSyncBadge('Error', false);
+        const st = document.getElementById('caSupabaseStatusText');
+        if (st) st.textContent = `Pull error: ${error.message}`;
         if (!silent) showToast(`Cloud pull failed: ${error.message}`, 'error');
         return;
       }
-      updateCaSyncBadge('On');
-      if (!data) {
+      updateCaSyncBadge('On', true);
+      const d = row?.data;
+      if (!d) {
+        const st = document.getElementById('caSupabaseStatusText');
+        if (st) st.textContent = `Connected — ready to push first snapshot.`;
         if (!silent) showToast('No cloud snapshot found yet.', 'info');
         return;
       }
       const store = getStore();
-      if (Array.isArray(data.notes)) store.notes = data.notes;
-      if (Array.isArray(data.mcqs)) store.mcqs = data.mcqs;
-      if (Array.isArray(data.batches)) store.batches = data.batches;
+      if (Array.isArray(d.notes)) store.notes = d.notes;
+      if (Array.isArray(d.mcqs)) store.mcqs = d.mcqs;
+      if (Array.isArray(d.batches)) store.batches = d.batches;
       writeJSON(uKey('ca_subrooms_v1'), store);
-      if (data.attempts && typeof data.attempts === 'object') writeJSON(uKey('ca_attempts_v1'), data.attempts);
-      if (Array.isArray(data.history)) writeJSON(uKey('ca_history_v1'), data.history);
+      if (d.attempts && typeof d.attempts === 'object') writeJSON(uKey('ca_attempts_v1'), d.attempts);
+      if (Array.isArray(d.history)) writeJSON(uKey('ca_history_v1'), d.history);
       setView(activeView);
       updateSidebarStats();
-      if (!silent) showToast('Pulled latest snapshot from Supabase.', 'success');
+      const st = document.getElementById('caSupabaseStatusText');
+      if (st) st.textContent = `Last cloud sync: Pulled ${new Date().toLocaleTimeString()}`;
+      if (!silent) showToast('Pulled latest CA snapshot from Supabase.', 'success');
     }
 
     function dedupeNotes(incoming, existing) {
@@ -1864,21 +1922,23 @@ STRICT RULES:
       saveStore(store);
       segEntries = []; segGeneratedMcqs = [];
       renderSegPreview(); renderUploadedBatches(); updateSidebarStats();
-      showToast(`Pushed ${freshN.length} unique cards & ${freshQ.length} unique MCQs.`, 'success');
+      showToast(`Pushed ${freshN.length} unique cards & ${freshQ.length} unique MCQs (auto-synced to Sociology).`, 'success');
     });
 
     document.getElementById('openSupabaseModalBtn')?.addEventListener('click', () => {
       const cfg = readJSON(CA_SUPABASE_CFG_KEY, { url: '', key: '' });
       document.getElementById('caSupabaseUrlInput').value = cfg.url || '';
       document.getElementById('caSupabaseKeyInput').value = cfg.key || '';
-      document.getElementById('caSupabaseStatusText').textContent = caSupabaseClient ? 'Connected to Supabase.' : 'Not connected.';
+      updateCaSyncBadge(caSupabaseClient ? 'On' : 'Off', Boolean(caSupabaseClient));
       document.getElementById('supabaseModal').classList.remove('hidden');
     });
-    document.getElementById('closeSupabaseModalBtn')?.addEventListener('click', () => document.getElementById('supabaseModal').classList.add('hidden'));
+    document.getElementById('closeSupabaseModalBtn')?.addEventListener('click', () => {
+      document.getElementById('supabaseModal').classList.add('hidden');
+    });
     document.getElementById('saveCaSupabaseBtn')?.addEventListener('click', async () => {
       const url = document.getElementById('caSupabaseUrlInput').value.trim();
       const key = document.getElementById('caSupabaseKeyInput').value.trim();
-      if (!url || !key) return showToast('Enter both Project URL and Anon Key.', 'error');
+      if (!url || !key) return showToast('Enter both Project URL and Anon Public Key.', 'error');
       writeJSON(CA_SUPABASE_CFG_KEY, { url, key });
       if (initCaSupabase()) {
         document.getElementById('caSupabaseStatusText').textContent = 'Connected. Syncing…';
@@ -1890,44 +1950,10 @@ STRICT RULES:
     document.getElementById('pushCaSupabaseBtn')?.addEventListener('click', () => pushCaToSupabase(false));
     document.getElementById('disconnectCaSupabaseBtn')?.addEventListener('click', () => {
       localStorage.removeItem(CA_SUPABASE_CFG_KEY);
-  
-    // === AUTO-PUSH BRIDGE TO SOCIOLOGY MASTER ROOM (SUPABASE + LOCALSTORAGE) ===
-    const SOC_BRIDGE_ROW_ID = 'ca_to_sociology_bridge__upsc-2027-warriors';
-    async function pushCaBridgeToSociology(notes) {
-      try {
-        const list = (Array.isArray(notes) ? notes : getNotes()).slice(0, 60).map((n) => ({
-          id: n.id,
-          month: n.month || '',
-          subject: n.subject || 'polity',
-          tag: n.isPolityLegal ? 'Polity Legal' : subjectLabel(n.subject),
-          title: n.title || '',
-          facts: getFactBullets(n),
-          text: `${n.title || ''}: ${getFactBullets(n).slice(0, 2).join(' ')}`.trim()
-        }));
-        // 1. Same-origin localStorage bridge
-        localStorage.setItem('pailot_soc_ca_bridge_v1', JSON.stringify(list));
-        // 2. Cross-device Supabase One-Brain bridge row
-        if (caSupabaseClient) {
-          await caSupabaseClient.from('sfg_portal_state').upsert({
-            id: SOC_BRIDGE_ROW_ID,
-            data: { items: list, updatedAt: new Date().toISOString() },
-            updated_at: new Date().toISOString()
-          }, { onConflict: 'id' });
-        }
-      } catch (err) {
-        console.warn('CA->Sociology bridge push warning:', err);
-      }
-    }
-
-    const _origPushCaToSupabase_v2 = pushCaToSupabase;
-    pushCaToSupabase = async function(silent = false) {
-      await _origPushCaToSupabase_v2(silent);
-      await pushCaBridgeToSociology(getNotes());
-    };
-
-    initCaSupabase();
+      caSupabaseClient = null;
+      updateCaSyncBadge('Off', false);
       document.getElementById('caSupabaseStatusText').textContent = 'Disconnected.';
-      showToast('Disconnected Supabase Cloud Sync.', 'info');
+      showToast('Disconnected Supabase Cloud Link.', 'info');
     });
 
     const _origApplySessionUI_CA = applySessionUI;
@@ -1936,7 +1962,7 @@ STRICT RULES:
       if (session && session.role !== 'guest' && initCaSupabase()) {
         pullCaFromSupabase(true);
       } else {
-        updateCaSyncBadge('Off');
+        updateCaSyncBadge('Off', false);
       }
     };
     initCaSupabase();
